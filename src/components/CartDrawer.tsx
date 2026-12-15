@@ -12,6 +12,7 @@ import {
   Lock,
 } from "lucide-react";
 import { useCart, getCartItemDetails } from "@/context/CartContext";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function CartDrawer() {
   const {
@@ -27,6 +28,9 @@ export function CartDrawer() {
     hardwareTotal,
     monthlyTotal,
   } = useCart();
+  const { t } = useLanguage();
+  const ct = t.cart;
+  const cfg = t.configurator;
 
   const [step, setStep] = useState<"cart" | "checkout" | "confirmed">("cart");
   const [customerName, setCustomerName] = useState("");
@@ -68,15 +72,15 @@ export function CartDrawer() {
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-4 w-4 text-emerald-400" />
             <h2 className="text-base font-semibold text-white">
-              {step === "cart" && "Your Cart"}
-              {step === "checkout" && "Express Checkout"}
-              {step === "confirmed" && "Order Confirmed"}
+              {step === "cart" && ct.titleCart}
+              {step === "checkout" && ct.titleCheckout}
+              {step === "confirmed" && ct.titleConfirmed}
             </h2>
           </div>
           <button
             type="button"
             onClick={handleClose}
-            aria-label="Close cart"
+            aria-label={ct.closeAria}
             className="rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white transition cursor-pointer"
           >
             <X className="h-5 w-5" />
@@ -91,35 +95,31 @@ export function CartDrawer() {
                 <CheckCircle2 className="h-8 w-8" />
               </div>
               <h3 className="mt-5 text-xl font-semibold text-white">
-                Thank you, {customerName || "Driver"}!
+                {ct.thankYou(customerName || ct.defaultCustomer)}
               </h3>
               <p className="mt-2 text-sm text-zinc-400">
-                Your Kestrel V1 order has been reserved and a confirmation receipt
-                was prepared for{" "}
+                {ct.confirmedSubtitle}{" "}
                 <span className="text-zinc-200">{customerEmail}</span>.
               </p>
               <div className="mt-6 w-full rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left font-mono text-xs">
                 <div className="flex justify-between text-zinc-400">
-                  <span>Order ID</span>
+                  <span>{ct.orderIdLabel}</span>
                   <span className="text-emerald-400 font-semibold">
                     {orderNumber}
                   </span>
                 </div>
                 <div className="mt-2 flex justify-between text-zinc-400">
-                  <span>Dispatch Window</span>
-                  <span className="text-zinc-200">Within 24 Hours</span>
+                  <span>{ct.dispatchLabel}</span>
+                  <span className="text-zinc-200">{ct.dispatchValue}</span>
                 </div>
               </div>
-              <p className="mt-4 text-xs text-zinc-500">
-                Demo checkout — connect Stripe or Shopify Storefront API when
-                ready to accept live payments.
-              </p>
+              <p className="mt-4 text-xs text-zinc-500">{ct.demoNote}</p>
               <button
                 type="button"
                 onClick={handleClose}
                 className="mt-8 w-full rounded-full bg-white py-3 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition cursor-pointer"
               >
-                Continue Exploring
+                {ct.continueExploring}
               </button>
             </div>
           ) : items.length === 0 ? (
@@ -128,23 +128,24 @@ export function CartDrawer() {
                 <ShoppingBag className="h-5 w-5" />
               </div>
               <p className="mt-4 text-sm font-medium text-white">
-                Your cart is empty
+                {ct.emptyTitle}
               </p>
-              <p className="mt-1 text-xs text-zinc-400">
-                Configure your Kestrel V1 kit and optional SIM plan to get started.
-              </p>
+              <p className="mt-1 text-xs text-zinc-400">{ct.emptySubtitle}</p>
               <a
                 href="#shop"
                 onClick={handleClose}
                 className="mt-6 rounded-full bg-emerald-400 px-5 py-2.5 text-xs font-semibold text-zinc-950 hover:bg-emerald-300 transition"
               >
-                Configure Kestrel V1
+                {ct.emptyCta}
               </a>
             </div>
           ) : step === "cart" ? (
             <div className="space-y-4">
               {items.map((item) => {
-                const { kit, plan, region } = getCartItemDetails(item);
+                const { kit, plan } = getCartItemDetails(item);
+                const kitCopy = cfg.kits[item.kitId];
+                const regionCopy = cfg.regions[item.regionId];
+                const planCopy = cfg.plans[item.planId];
                 return (
                   <div
                     key={item.id}
@@ -153,21 +154,21 @@ export function CartDrawer() {
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <h3 className="text-sm font-semibold text-white">
-                          Kestrel V1 — {kit.name}
+                          Kestrel V1 — {kitCopy.name}
                         </h3>
                         <p className="mt-1 text-xs text-zinc-400">
-                          {region.label} • {plan.name}
+                          {regionCopy.label} • {planCopy.name}
                         </p>
                         {plan.monthlyPrice > 0 && (
                           <p className="mt-1 font-mono text-[11px] text-emerald-400">
-                            +${plan.monthlyPrice}/mo per unit (30 days free)
+                            {ct.perUnitMonth(plan.monthlyPrice)}
                           </p>
                         )}
                       </div>
                       <button
                         type="button"
                         onClick={() => removeItem(item.id)}
-                        aria-label="Remove item"
+                        aria-label={ct.removeAria}
                         className="text-zinc-500 hover:text-red-400 transition cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -182,7 +183,7 @@ export function CartDrawer() {
                             updateQuantity(item.id, item.quantity - 1)
                           }
                           className="p-2 text-zinc-400 hover:text-white cursor-pointer"
-                          aria-label="Decrease quantity"
+                          aria-label={ct.decreaseAria}
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
@@ -195,7 +196,7 @@ export function CartDrawer() {
                             updateQuantity(item.id, item.quantity + 1)
                           }
                           className="p-2 text-zinc-400 hover:text-white cursor-pointer"
-                          aria-label="Increase quantity"
+                          aria-label={ct.increaseAria}
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
@@ -209,55 +210,56 @@ export function CartDrawer() {
               })}
             </div>
           ) : (
-            <form id="checkout-form" onSubmit={handlePlaceOrder} className="space-y-4">
+            <form
+              id="checkout-form"
+              onSubmit={handlePlaceOrder}
+              className="space-y-4"
+            >
               <div>
                 <label className="block text-xs font-medium text-zinc-300">
-                  Full Name or Company
+                  {ct.fullNameLabel}
                 </label>
                 <input
                   required
                   type="text"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  placeholder="Alex Rivera"
+                  placeholder={ct.fullNamePlaceholder}
                   className="mt-1.5 w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-emerald-400 focus:outline-none"
                 />
               </div>
               <div>
                 <label className="block text-xs font-medium text-zinc-300">
-                  Email for Order &amp; App Activation
+                  {ct.emailLabel}
                 </label>
                 <input
                   required
                   type="email"
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
-                  placeholder="alex@example.com"
+                  placeholder={ct.emailPlaceholder}
                   className="mt-1.5 w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-emerald-400 focus:outline-none"
                 />
               </div>
               <div>
                 <label className="block text-xs font-medium text-zinc-300">
-                  Shipping Address
+                  {ct.addressLabel}
                 </label>
                 <textarea
                   required
                   rows={3}
                   value={shippingAddress}
                   onChange={(e) => setShippingAddress(e.target.value)}
-                  placeholder="1200 Fleet Way, Suite 4B, Austin, TX 78701"
+                  placeholder={ct.addressPlaceholder}
                   className="mt-1.5 w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-emerald-400 focus:outline-none"
                 />
               </div>
               <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5 text-xs text-zinc-400">
                 <div className="flex items-center gap-2 font-medium text-zinc-200">
                   <Lock className="h-3.5 w-3.5 text-emerald-400" />
-                  Storefront Preview Checkout
+                  {ct.previewTitle}
                 </div>
-                <p className="mt-1">
-                  No card is charged here. Ready to plug into Stripe Checkout
-                  when you go live.
-                </p>
+                <p className="mt-1">{ct.previewNote}</p>
               </div>
             </form>
           )}
@@ -268,7 +270,7 @@ export function CartDrawer() {
           <div className="border-t border-white/10 bg-[#0B0E13] px-6 py-5 space-y-3">
             <div className="space-y-1.5 text-xs">
               <div className="flex justify-between text-zinc-400">
-                <span>Hardware Subtotal</span>
+                <span>{ct.subtotalLabel}</span>
                 <span className="font-mono text-zinc-200">
                   ${hardwareSubtotal.toFixed(2)}
                 </span>
@@ -276,7 +278,7 @@ export function CartDrawer() {
               {volumeDiscountAmount > 0 && (
                 <div className="flex justify-between text-emerald-400">
                   <span>
-                    Fleet Discount ({Math.round(volumeDiscountRate * 100)}%)
+                    {ct.fleetDiscountLabel(Math.round(volumeDiscountRate * 100))}
                   </span>
                   <span className="font-mono">
                     -${volumeDiscountAmount.toFixed(2)}
@@ -284,18 +286,20 @@ export function CartDrawer() {
                 </div>
               )}
               <div className="flex justify-between text-zinc-400">
-                <span>Shipping</span>
+                <span>{ct.shippingLabel}</span>
                 <span className="font-mono text-emerald-400">
-                  {shippingCost === 0 ? "FREE" : `$${shippingCost.toFixed(2)}`}
+                  {shippingCost === 0
+                    ? ct.freeLabel
+                    : `$${shippingCost.toFixed(2)}`}
                 </span>
               </div>
               <div className="flex justify-between border-t border-white/10 pt-2.5 text-sm font-semibold text-white">
-                <span>Due Today</span>
+                <span>{ct.dueTodayLabel}</span>
                 <span className="font-mono">${grandTotal.toFixed(2)}</span>
               </div>
               {monthlyTotal > 0 && (
                 <div className="flex justify-between text-[11px] text-zinc-400">
-                  <span>Optional SIM + App (starts Day 31)</span>
+                  <span>{ct.optionalRecurringLabel}</span>
                   <span className="font-mono">${monthlyTotal}/mo</span>
                 </div>
               )}
@@ -307,7 +311,7 @@ export function CartDrawer() {
                 onClick={() => setStep("checkout")}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-400 py-3.5 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300 cursor-pointer"
               >
-                Proceed to Checkout
+                {ct.proceedCheckout}
                 <ArrowRight className="h-4 w-4" />
               </button>
             ) : (
@@ -317,14 +321,14 @@ export function CartDrawer() {
                   onClick={() => setStep("cart")}
                   className="rounded-full border border-white/15 px-4 py-3 text-xs font-semibold text-zinc-300 hover:bg-white/5 cursor-pointer"
                 >
-                  Back
+                  {ct.back}
                 </button>
                 <button
                   type="submit"
                   form="checkout-form"
                   className="flex-1 rounded-full bg-emerald-400 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300 cursor-pointer"
                 >
-                  Place Order — ${grandTotal.toFixed(2)}
+                  {ct.placeOrder(grandTotal.toFixed(2))}
                 </button>
               </div>
             )}

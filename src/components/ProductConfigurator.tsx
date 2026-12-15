@@ -21,9 +21,13 @@ import {
   type RegionOption,
 } from "@/data/product";
 import { useCart } from "@/context/CartContext";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function ProductConfigurator() {
   const { addItem } = useCart();
+  const { t } = useLanguage();
+  const c = t.configurator;
+
   const [kitId, setKitId] = useState<KitOption["id"]>("immobilizer");
   const [planId, setPlanId] = useState<PlanOption["id"]>("personal");
   const [regionId, setRegionId] = useState<RegionOption["id"]>("americas");
@@ -32,13 +36,13 @@ export function ProductConfigurator() {
 
   const selectedKit = KIT_OPTIONS.find((k) => k.id === kitId)!;
   const selectedPlan = PLAN_OPTIONS.find((p) => p.id === planId)!;
-  const selectedRegion = REGION_OPTIONS.find((r) => r.id === regionId)!;
 
   const discountRate = getVolumeDiscountRate(quantity);
   const hardwareSubtotal = selectedKit.price * quantity;
   const discountAmount = Math.round(hardwareSubtotal * discountRate * 100) / 100;
   const hardwareDueToday = hardwareSubtotal - discountAmount;
   const monthlyRecurring = selectedPlan.monthlyPrice * quantity;
+  const formattedDue = hardwareDueToday.toFixed(2).replace(/\.00$/, "");
 
   const handleAddToCart = () => {
     addItem({ kitId, planId, regionId, quantity });
@@ -54,15 +58,12 @@ export function ProductConfigurator() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
-            Configure &amp; Order
+            {c.eyebrow}
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Build your Kestrel V1 setup
+            {c.title}
           </h2>
-          <p className="mt-3 text-base text-zinc-400">
-            Start with one vehicle or outfit an entire commercial fleet. Every
-            unit ships carrier-unlocked with a 2-year hardware warranty.
-          </p>
+          <p className="mt-3 text-base text-zinc-400">{c.subtitle}</p>
         </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
@@ -72,15 +73,16 @@ export function ProductConfigurator() {
             <div>
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-300">
-                  1. Choose Hardware Kit
+                  {c.step1Title}
                 </h3>
                 <span className="font-mono text-xs text-zinc-500">
-                  One-time purchase
+                  {c.oneTime}
                 </span>
               </div>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {KIT_OPTIONS.map((kit) => {
                   const active = kit.id === kitId;
+                  const kitCopy = c.kits[kit.id];
                   return (
                     <button
                       key={kit.id}
@@ -95,23 +97,23 @@ export function ProductConfigurator() {
                       <div>
                         <div className="flex items-start justify-between gap-2">
                           <span className="text-base font-semibold text-white">
-                            {kit.name}
+                            {kitCopy.name}
                           </span>
                           <span className="font-mono text-base font-semibold text-white">
                             ${kit.price}
                           </span>
                         </div>
-                        {kit.badge && (
+                        {kitCopy.badge && (
                           <span className="mt-2 inline-block rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-                            {kit.badge}
+                            {kitCopy.badge}
                           </span>
                         )}
                         <p className="mt-2.5 text-xs leading-relaxed text-zinc-400">
-                          {kit.tagline}
+                          {kitCopy.tagline}
                         </p>
                       </div>
                       <ul className="mt-4 space-y-1.5 border-t border-white/10 pt-3.5 text-xs text-zinc-300">
-                        {kit.includes.map((item) => (
+                        {kitCopy.includes.map((item) => (
                           <li key={item} className="flex items-start gap-2">
                             <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
                             <span>{item}</span>
@@ -128,16 +130,17 @@ export function ProductConfigurator() {
             <div>
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-300">
-                  2. Cellular Region
+                  {c.step2Title}
                 </h3>
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500">
                   <Globe className="h-3.5 w-3.5" />
-                  4G LTE + 2G/3G fallback
+                  {c.fallbackNote}
                 </span>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {REGION_OPTIONS.map((region) => {
                   const active = region.id === regionId;
+                  const regionCopy = c.regions[region.id];
                   return (
                     <button
                       key={region.id}
@@ -151,7 +154,7 @@ export function ProductConfigurator() {
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-semibold text-white">
-                          {region.label}
+                          {regionCopy.label}
                         </span>
                         <span
                           className={`h-4 w-4 rounded-full border flex items-center justify-center ${
@@ -166,7 +169,7 @@ export function ProductConfigurator() {
                         </span>
                       </div>
                       <p className="mt-1.5 font-mono text-[11px] text-zinc-400">
-                        {region.bands}
+                        {regionCopy.bands}
                       </p>
                     </button>
                   );
@@ -178,15 +181,16 @@ export function ProductConfigurator() {
             <div>
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-300">
-                  3. Connectivity &amp; Tracking App (Optional)
+                  {c.step3Title}
                 </h3>
                 <span className="font-mono text-xs text-zinc-500">
-                  No contracts
+                  {c.noContracts}
                 </span>
               </div>
               <div className="mt-4 space-y-3">
                 {PLAN_OPTIONS.map((plan) => {
                   const active = plan.id === planId;
+                  const planCopy = c.plans[plan.id];
                   return (
                     <button
                       key={plan.id}
@@ -201,26 +205,27 @@ export function ProductConfigurator() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2.5">
                           <span className="text-sm font-semibold text-white">
-                            {plan.name}
+                            {planCopy.name}
                           </span>
-                          {plan.badge && (
+                          {planCopy.badge && (
                             <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-                              {plan.badge}
+                              {planCopy.badge}
                             </span>
                           )}
                         </div>
                         <span className="font-mono text-sm font-semibold text-white">
-                          {plan.monthlyPrice === 0
-                            ? "$0 / mo"
-                            : `$${plan.monthlyPrice} / mo`}
+                          {c.perMonth(plan.monthlyPrice)}
                         </span>
                       </div>
                       <p className="mt-1.5 text-xs text-zinc-400">
-                        {plan.tagline}
+                        {planCopy.tagline}
                       </p>
                       <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-zinc-300">
-                        {plan.features.map((f) => (
-                          <span key={f} className="inline-flex items-center gap-1.5">
+                        {planCopy.features.map((f) => (
+                          <span
+                            key={f}
+                            className="inline-flex items-center gap-1.5"
+                          >
                             <Check className="h-3.5 w-3.5 text-emerald-400" />
                             {f}
                           </span>
@@ -236,11 +241,11 @@ export function ProductConfigurator() {
             <div>
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-300">
-                  4. Quantity &amp; Fleet Volume Savings
+                  {c.step4Title}
                 </h3>
                 {discountRate > 0 && (
                   <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-mono text-xs font-medium text-emerald-300">
-                    {Math.round(discountRate * 100)}% Fleet Discount Active
+                    {c.fleetDiscountActive(Math.round(discountRate * 100))}
                   </span>
                 )}
               </div>
@@ -250,7 +255,7 @@ export function ProductConfigurator() {
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    aria-label="Decrease quantity"
+                    aria-label={t.cart.decreaseAria}
                     className="p-3 text-zinc-300 hover:text-white transition cursor-pointer"
                   >
                     <Minus className="h-4 w-4" />
@@ -261,18 +266,14 @@ export function ProductConfigurator() {
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => q + 1)}
-                    aria-label="Increase quantity"
+                    aria-label={t.cart.increaseAria}
                     className="p-3 text-zinc-300 hover:text-white transition cursor-pointer"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
                 </div>
 
-                {[
-                  { qty: 1, label: "1 unit" },
-                  { qty: 5, label: "5+ units (12% off)" },
-                  { qty: 20, label: "20+ units (20% off)" },
-                ].map((preset) => (
+                {c.presets.map((preset) => (
                   <button
                     key={preset.qty}
                     type="button"
@@ -297,7 +298,7 @@ export function ProductConfigurator() {
                 <div>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-emerald-400">
                     <Cpu className="h-3.5 w-3.5" />
-                    In Stock — Ships in 24h
+                    {c.inStock}
                   </span>
                   <h3 className="mt-1 text-xl font-semibold text-white">
                     Kestrel V1
@@ -305,35 +306,35 @@ export function ProductConfigurator() {
                 </div>
                 <div className="text-right">
                   <div className="font-mono text-2xl font-bold text-white">
-                    ${hardwareDueToday.toFixed(2).replace(/\.00$/, "")}
+                    ${formattedDue}
                   </div>
-                  <div className="text-xs text-zinc-400">due today</div>
+                  <div className="text-xs text-zinc-400">{c.dueToday}</div>
                 </div>
               </div>
 
               <dl className="mt-5 space-y-3 text-sm">
-                <div className="flex justify-between">
-                  <dt className="text-zinc-400">Hardware Kit</dt>
-                  <dd className="font-medium text-white">
-                    {selectedKit.name} × {quantity}
+                <div className="flex justify-between gap-4">
+                  <dt className="text-zinc-400">{c.hardwareKitLabel}</dt>
+                  <dd className="font-medium text-white text-right">
+                    {c.kits[kitId].name} × {quantity}
                   </dd>
                 </div>
-                <div className="flex justify-between">
-                  <dt className="text-zinc-400">Cellular Variant</dt>
-                  <dd className="font-medium text-white">
-                    {selectedRegion.label}
+                <div className="flex justify-between gap-4">
+                  <dt className="text-zinc-400">{c.cellularVariantLabel}</dt>
+                  <dd className="font-medium text-white text-right">
+                    {c.regions[regionId].label}
                   </dd>
                 </div>
-                <div className="flex justify-between">
-                  <dt className="text-zinc-400">Connectivity Plan</dt>
-                  <dd className="font-medium text-white">
-                    {selectedPlan.name}
+                <div className="flex justify-between gap-4">
+                  <dt className="text-zinc-400">{c.connectivityPlanLabel}</dt>
+                  <dd className="font-medium text-white text-right">
+                    {c.plans[planId].name}
                   </dd>
                 </div>
 
                 {discountAmount > 0 && (
                   <div className="flex justify-between text-emerald-400">
-                    <dt>Fleet Volume Savings ({Math.round(discountRate * 100)}%)</dt>
+                    <dt>{c.fleetSavingsLabel(Math.round(discountRate * 100))}</dt>
                     <dd className="font-mono font-medium">
                       -${discountAmount.toFixed(2)}
                     </dd>
@@ -341,22 +342,21 @@ export function ProductConfigurator() {
                 )}
 
                 <div className="flex justify-between border-t border-white/10 pt-3">
-                  <dt className="text-zinc-400">Estimated Shipping</dt>
+                  <dt className="text-zinc-400">{c.estimatedShipping}</dt>
                   <dd className="font-medium text-emerald-400">
-                    {hardwareDueToday >= 120 ? "Free Express" : "$9 Standard"}
+                    {hardwareDueToday >= 120 ? c.freeExpress : c.standardShipping}
                   </dd>
                 </div>
 
                 {monthlyRecurring > 0 && (
                   <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] p-3.5 text-xs">
-                    <div className="flex justify-between font-medium text-emerald-200">
-                      <span>Optional SIM + App Plan</span>
-                      <span className="font-mono">${monthlyRecurring}/mo after 30 days</span>
+                    <div className="flex justify-between gap-2 font-medium text-emerald-200">
+                      <span>{c.optionalPlanTitle}</span>
+                      <span className="font-mono">
+                        {c.after30Days(monthlyRecurring)}
+                      </span>
                     </div>
-                    <p className="mt-1 text-zinc-400">
-                      First 30 days included free. Activate only when installed —
-                      pause or cancel anytime.
-                    </p>
+                    <p className="mt-1 text-zinc-400">{c.optionalPlanNote}</p>
                   </div>
                 )}
               </dl>
@@ -368,18 +368,18 @@ export function ProductConfigurator() {
               >
                 <ShoppingBag className="h-4 w-4" />
                 {addedFeedback
-                  ? "Added to Cart"
-                  : `Add ${quantity} to Cart — $${hardwareDueToday.toFixed(2).replace(/\.00$/, "")}`}
+                  ? c.addedToCart
+                  : c.addToCart(quantity, formattedDue)}
               </button>
 
               <div className="mt-5 grid grid-cols-2 gap-3 border-t border-white/10 pt-5 text-xs text-zinc-400">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
-                  <span>2-Year Warranty</span>
+                  <span>{c.warranty}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Truck className="h-4 w-4 text-emerald-400 shrink-0" />
-                  <span>Free Shipping $120+</span>
+                  <span>{c.freeShippingNote}</span>
                 </div>
               </div>
             </div>

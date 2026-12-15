@@ -12,12 +12,21 @@ import {
   Zap,
   CheckCircle2,
 } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 type Mode = "personal" | "fleet";
+
+const PERSONAL_ICONS = [ShieldAlert, Lock, Zap, Navigation];
+const FLEET_ICONS = [Gauge, Truck, Activity, BellRing];
 
 export function UseCaseShowcase() {
   const [mode, setMode] = useState<Mode>("personal");
   const [immobilized, setImmobilized] = useState(false);
+  const { t } = useLanguage();
+
+  const content = mode === "personal" ? t.solutions.personal : t.solutions.fleet;
+  const icons = mode === "personal" ? PERSONAL_ICONS : FLEET_ICONS;
+  const hud = t.solutions.hud;
 
   return (
     <section
@@ -28,10 +37,10 @@ export function UseCaseShowcase() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
-              One Hardware Platform
+              {t.solutions.eyebrow}
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Engineered for personal security &amp; commercial fleets
+              {t.solutions.title}
             </h2>
           </div>
 
@@ -45,7 +54,7 @@ export function UseCaseShowcase() {
                   : "text-zinc-400 hover:text-white"
               }`}
             >
-              Personal Anti-Theft
+              {t.solutions.personalTab}
             </button>
             <button
               type="button"
@@ -56,7 +65,7 @@ export function UseCaseShowcase() {
                   : "text-zinc-400 hover:text-white"
               }`}
             >
-              Commercial Fleets
+              {t.solutions.fleetTab}
             </button>
           </div>
         </div>
@@ -64,104 +73,31 @@ export function UseCaseShowcase() {
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-center">
           {/* Left: Benefits */}
           <div className="space-y-6 lg:col-span-6">
-            {mode === "personal" ? (
-              <>
-                <h3 className="text-2xl font-semibold text-white">
-                  Invisible protection for cars, motorcycles &amp; e-bikes.
-                </h3>
-                <p className="text-sm leading-relaxed text-zinc-400">
-                  At just 90 × 33.8 × 16.6 mm and 54 grams with an IP66 sealed
-                  enclosure, Kestrel V1 vanishes inside motorcycle fairings,
-                  under dashboards, or inside high-voltage e-bike frames (9V–90V).
-                </p>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {[
-                    {
-                      icon: ShieldAlert,
-                      title: "Instant Tow & Impact Alerts",
-                      desc: "3D accelerometer detects vibration, tilt, or unauthorized movement the second it happens.",
-                    },
-                    {
-                      icon: Lock,
-                      title: "Remote Engine Cut-Off",
-                      desc: "Safely disable fuel or starter power from your phone if your vehicle is stolen.",
-                    },
-                    {
-                      icon: Zap,
-                      title: "Battery Tamper Backup",
-                      desc: "Internal 120 mAh backup battery fires an immediate power-cut alert if wires are severed.",
-                    },
-                    {
-                      icon: Navigation,
-                      title: "Multi-GNSS Precision",
-                      desc: "GPS + BeiDou + GLONASS + QZSS locks fast even in dense urban canyons.",
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.title}
-                      className="rounded-2xl border border-white/10 bg-white/[0.02] p-4"
-                    >
-                      <item.icon className="h-5 w-5 text-emerald-400" />
-                      <h4 className="mt-3 text-sm font-semibold text-white">
-                        {item.title}
-                      </h4>
-                      <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-                        {item.desc}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </>
-            ) : (
-              <>
-                <h3 className="text-2xl font-semibold text-white">
-                  Standardize every asset from 12V vans to 72V machinery.
-                </h3>
-                <p className="text-sm leading-relaxed text-zinc-400">
-                  Eliminate mixed hardware inventories. Kestrel V1 handles 9–90V
-                  DC natively, logs routes offline in 16 MB flash memory, and
-                  streams to Kestrel Fleet Pro or your existing Traccar/ERP server
-                  via dual-server redundancy.
-                </p>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {[
-                    {
-                      icon: Gauge,
-                      title: "Driver Behavior Scoring",
-                      desc: "Automatic alerts for harsh acceleration, hard braking, sharp cornering, speeding & idling.",
-                    },
-                    {
-                      icon: Truck,
-                      title: "ACC Ignition & Hours",
-                      desc: "Accurate engine-on/off runtime tracking for maintenance schedules and fuel audits.",
-                    },
-                    {
-                      icon: Activity,
-                      title: "Dual-Server & FOTA",
-                      desc: "Simultaneous backup server reporting and zero-touch over-the-air firmware updates.",
-                    },
-                    {
-                      icon: BellRing,
-                      title: "Automated Geofencing",
-                      desc: "Instant yard arrival/departure timestamps and after-hours movement rules.",
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.title}
-                      className="rounded-2xl border border-white/10 bg-white/[0.02] p-4"
-                    >
-                      <item.icon className="h-5 w-5 text-emerald-400" />
-                      <h4 className="mt-3 text-sm font-semibold text-white">
-                        {item.title}
-                      </h4>
-                      <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-                        {item.desc}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
+            <h3 className="text-2xl font-semibold text-white">
+              {content.heading}
+            </h3>
+            <p className="text-sm leading-relaxed text-zinc-400">
+              {content.desc}
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {content.cards.map((item, idx) => {
+                const Icon = icons[idx];
+                return (
+                  <div
+                    key={item.title}
+                    className="rounded-2xl border border-white/10 bg-white/[0.02] p-4"
+                  >
+                    <Icon className="h-5 w-5 text-emerald-400" />
+                    <h4 className="mt-3 text-sm font-semibold text-white">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                      {item.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
           {/* Right: Interactive Live Telemetry Preview Card */}
@@ -175,12 +111,10 @@ export function UseCaseShowcase() {
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-white">
-                      {mode === "personal"
-                        ? "2024 Porsche Macan S"
-                        : "Fleet Unit #042 — Sprinter 2500"}
+                      {content.vehicleName}
                     </p>
                     <p className="font-mono text-[11px] text-zinc-400">
-                      KESTREL V1 • 4G LTE (-68 dBm) • 14 SATELLITES
+                      {content.telemetrySubtitle}
                     </p>
                   </div>
                 </div>
@@ -191,37 +125,47 @@ export function UseCaseShowcase() {
                       : "bg-emerald-500/15 text-emerald-300"
                   }`}
                 >
-                  {immobilized ? "IMMOBILIZED" : "ARMED"}
+                  {immobilized ? hud.immobilized : hud.armed}
                 </span>
               </div>
 
               {/* Stylized telemetry grid */}
               <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <div className="rounded-xl border border-white/10 bg-black/30 p-3.5">
-                  <div className="text-[11px] text-zinc-500">Voltage Input</div>
+                  <div className="text-[11px] text-zinc-500">
+                    {hud.voltageLabel}
+                  </div>
                   <div className="mt-1 font-mono text-lg font-semibold text-white">
                     {mode === "personal" ? "13.8 V" : "27.4 V"}
                   </div>
                   <div className="mt-0.5 text-[11px] text-emerald-400">
-                    9–90V Nominal
+                    {hud.voltageSub}
                   </div>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-black/30 p-3.5">
-                  <div className="text-[11px] text-zinc-500">ACC Ignition</div>
+                  <div className="text-[11px] text-zinc-500">
+                    {hud.ignitionLabel}
+                  </div>
                   <div className="mt-1 font-mono text-lg font-semibold text-white">
-                    {immobilized ? "LOCKED" : mode === "personal" ? "OFF" : "ON"}
+                    {immobilized
+                      ? hud.locked
+                      : mode === "personal"
+                        ? hud.off
+                        : hud.on}
                   </div>
                   <div className="mt-0.5 text-[11px] text-zinc-400">
-                    {mode === "personal" ? "Parked securely" : "58 km/h • Route 9"}
+                    {content.accSubtitle}
                   </div>
                 </div>
                 <div className="col-span-2 rounded-xl border border-white/10 bg-black/30 p-3.5 sm:col-span-1">
-                  <div className="text-[11px] text-zinc-500">Backup Cell</div>
+                  <div className="text-[11px] text-zinc-500">
+                    {hud.backupLabel}
+                  </div>
                   <div className="mt-1 font-mono text-lg font-semibold text-white">
                     100%
                   </div>
                   <div className="mt-0.5 text-[11px] text-zinc-400">
-                    120 mAh Ready
+                    {hud.backupSub}
                   </div>
                 </div>
               </div>
@@ -229,38 +173,9 @@ export function UseCaseShowcase() {
               {/* Recent telemetry events */}
               <div className="mt-5 space-y-2.5">
                 <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                  Live Telemetry Feed
+                  {hud.feedHeading}
                 </div>
-                {(mode === "personal"
-                  ? [
-                      {
-                        time: "Just now",
-                        event: "GNSS Fix: GPS + GLONASS + Galileo/BDS (1.8m CEP)",
-                      },
-                      {
-                        time: "12m ago",
-                        event: "Geofence Armed — Home Garage (50m radius)",
-                      },
-                      {
-                        time: "2h ago",
-                        event: "ACC Ignition OFF — Trip logged (18.4 km)",
-                      },
-                    ]
-                  : [
-                      {
-                        time: "Just now",
-                        event: "Driver Score: 97/100 — Zero harsh braking events",
-                      },
-                      {
-                        time: "18m ago",
-                        event: "Entered Geofence — West Logistics Hub Dock 4",
-                      },
-                      {
-                        time: "1h ago",
-                        event: "16 MB Offline Buffer synced (0 dropped packets)",
-                      },
-                    ]
-                ).map((log) => (
+                {content.feed.map((log) => (
                   <div
                     key={log.event}
                     className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-3.5 py-2.5 text-xs"
@@ -277,25 +192,25 @@ export function UseCaseShowcase() {
               </div>
 
               {/* Interactive Immobilizer Demo Button */}
-              <div className="mt-5 flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                 <div>
                   <div className="text-xs font-semibold text-white">
-                    Interactive Relay Preview
+                    {hud.relayTitle}
                   </div>
                   <div className="text-[11px] text-zinc-400">
-                    Test the remote fuel/power cut-off command
+                    {hud.relaySubtitle}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setImmobilized((v) => !v)}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+                  className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
                     immobilized
                       ? "bg-emerald-400 text-zinc-950 hover:bg-emerald-300"
                       : "bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30"
                   }`}
                 >
-                  {immobilized ? "Restore Power" : "Cut Fuel / Power"}
+                  {immobilized ? hud.restorePower : hud.cutPower}
                 </button>
               </div>
             </div>
