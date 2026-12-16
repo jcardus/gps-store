@@ -2,17 +2,20 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import {
-  KIT_OPTIONS,
-  PLAN_OPTIONS,
+  PRODUCT_MODELS,
   REGION_OPTIONS,
+  getModelKits,
+  getModelPlans,
   getVolumeDiscountRate,
   type KitOption,
+  type ModelId,
   type PlanOption,
   type RegionOption,
 } from "@/data/product";
 
 export interface CartItem {
   id: string;
+  modelId: ModelId;
   kitId: KitOption["id"];
   planId: PlanOption["id"];
   regionId: RegionOption["id"];
@@ -49,7 +52,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) setItems(parsed);
+        if (Array.isArray(parsed)) {
+          // Backwards-compatible normalization for carts created before S1
+          const normalized: CartItem[] = parsed.map((raw) => ({
+            ...raw,
+            modelId: raw.modelId === "s1" ? "s1" : "v1",
+          }));
+          setItems(normalized);
+        }
       }
     } catch {
       // ignore storage errors
@@ -68,7 +78,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [items, hydrated]);
 
   const addItem = (incoming: Omit<CartItem, "id">) => {
-    const id = `${incoming.kitId}-${incoming.planId}-${incoming.regionId}`;
+    const id = `${incoming.modelId}-${incoming.kitId}-${incoming.planId}-${incoming.regionId}`;
     setItems((prev) => {
       const existing = prev.find((i) => i.id === id);
       if (existing) {
@@ -100,16 +110,19 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const totalUnits = items.reduce((sum, item) => sum + item.quantity, 0);
 
   const hardwareSubtotal = items.reduce((sum, item) => {
-    const kit = KIT_OPTIONS.find((k) => k.id === item.kitId);
+    const kits = getModelKits(item.modelId);
+    const kit = kits.find((k) => k.id === item.kitId);
     return sum + (kit?.price ?? 0) * item.quantity;
   }, 0);
 
   const volumeDiscountRate = getVolumeDiscountRate(totalUnits);
-  const volumeDiscountAmount = Math.round(hardwareSubtotal * volumeDiscountRate * 100) / 100;
+  const volumeDiscountAmount =
+    Math.round(hardwareSubtotal * volumeDiscountRate * 100) / 100;
   const hardwareTotal = Math.max(0, hardwareSubtotal - volumeDiscountAmount);
 
   const monthlyTotal = items.reduce((sum, item) => {
-    const plan = PLAN_OPTIONS.find((p) => p.id === item.planId);
+    const plans = getModelPlans(item.modelId);
+    const plan = plans.find((p) => p.id === item.planId);
     return sum + (plan?.monthlyPrice ?? 0) * item.quantity;
   }, 0);
 
@@ -144,8 +157,12 @@ export function useCart() {
 }
 
 export function getCartItemDetails(item: CartItem) {
-  const kit = KIT_OPTIONS.find((k) => k.id === item.kitId) ?? KIT_OPTIONS[0];
-  const plan = PLAN_OPTIONS.find((p) => p.id === item.planId) ?? PLAN_OPTIONS[0];
-  const region = REGION_OPTIONS.find((r) => r.id === item.regionId) ?? REGION_OPTIONS[0];
-  return { kit, plan, region };
+  const model = PRODUCT_MODELS[item.modelId] ?? PRODUCT_MODELS.v1;
+  const kits = getModelKits(model.id);
+  const plans = getModelPlans(model.id);
+  const kit = kits.find((k) => k.id === item.kitId) ?? kits[0];
+  const plan = plans.find((p) => p.id === item.planId) ?? plans[0];
+  const region =
+    REGION_OPTIONS.find((r) => r.id === item.regionId) ?? REGION_OPTIONS[0];
+  return { model, kit, plan, region };
 }

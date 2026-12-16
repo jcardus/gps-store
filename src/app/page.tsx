@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -18,12 +19,12 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { UseCaseShowcase } from "@/components/UseCaseShowcase";
 import { ProductConfigurator } from "@/components/ProductConfigurator";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { BRAND } from "@/data/product";
+import { BRAND, PRODUCT_MODELS, type ModelId } from "@/data/product";
 import { useLanguage } from "@/context/LanguageContext";
 
 const PILLAR_ICONS = [
-  Radio,
   Satellite,
+  Radio,
   Zap,
   Droplets,
   HardDrive,
@@ -32,6 +33,15 @@ const PILLAR_ICONS = [
 
 export default function Home() {
   const { t } = useLanguage();
+  const [selectedModel, setSelectedModel] = useState<ModelId>("v1");
+  const [specsModel, setSpecsModel] = useState<ModelId>("v1");
+
+  const handleSelectModelAndScroll = (id: ModelId) => {
+    setSelectedModel(id);
+    setSpecsModel(id);
+    const el = document.getElementById("shop");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#090B0E] text-zinc-100">
@@ -61,14 +71,14 @@ export default function Home() {
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
                 <a
-                  href="#shop"
+                  href="#models"
                   className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-7 py-3.5 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300"
                 >
                   {t.hero.primaryCta}
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
-                  href="#specs"
+                  href="#shop"
                   className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-medium text-white transition hover:border-white/30 hover:bg-white/[0.08]"
                 >
                   {t.hero.secondaryCta}
@@ -102,6 +112,106 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* HARDWARE LINEUP COMPARISON (V1 vs S1 STARLINK) */}
+        <section
+          id="models"
+          className="border-t border-white/10 bg-[#0B0E13] py-24 scroll-mt-16"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
+                {t.lineup.eyebrow}
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                {t.lineup.title}
+              </h2>
+              <p className="mt-3 text-base text-zinc-400">
+                {t.lineup.subtitle}
+              </p>
+            </div>
+
+            <div className="mt-12 grid gap-8 lg:grid-cols-2">
+              {t.lineup.cards.map((card) => {
+                const isS1 = card.id === "s1";
+                const modelMeta = PRODUCT_MODELS[card.id];
+                return (
+                  <div
+                    key={card.id}
+                    className={`flex flex-col overflow-hidden rounded-3xl border bg-[#11151C] shadow-2xl transition ${
+                      isS1
+                        ? "border-sky-400/35 hover:border-sky-400/60"
+                        : "border-white/15 hover:border-emerald-400/40"
+                    }`}
+                  >
+                    <div className="relative aspect-[16/9] w-full bg-[#090B0E]">
+                      <Image
+                        src={modelMeta.image}
+                        alt={card.imageAlt}
+                        fill
+                        className="object-cover"
+                      />
+                      <div className="absolute left-5 top-5">
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold backdrop-blur-md ${
+                            isS1
+                              ? "border-sky-400/40 bg-sky-500/20 text-sky-200"
+                              : "border-emerald-400/30 bg-emerald-500/15 text-emerald-200"
+                          }`}
+                        >
+                          {isS1 && <Satellite className="h-3.5 w-3.5" />}
+                          {card.badge}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                      <div>
+                        <div className="flex items-baseline justify-between gap-4">
+                          <h3 className="text-2xl font-semibold text-white">
+                            {card.name}
+                          </h3>
+                          <span className="font-mono text-lg font-semibold text-white">
+                            {card.priceFrom}
+                          </span>
+                        </div>
+                        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                          {card.tagline}
+                        </p>
+
+                        <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-xs sm:text-sm text-zinc-200">
+                          {card.highlights.map((h) => (
+                            <li key={h} className="flex items-start gap-2.5">
+                              <Check
+                                className={`mt-0.5 h-4 w-4 shrink-0 ${
+                                  isS1 ? "text-sky-400" : "text-emerald-400"
+                                }`}
+                              />
+                              <span>{h}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => handleSelectModelAndScroll(card.id)}
+                        className={`mt-8 flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition cursor-pointer ${
+                          isS1
+                            ? "bg-sky-400 text-zinc-950 hover:bg-sky-300"
+                            : "bg-white text-zinc-950 hover:bg-zinc-200"
+                        }`}
+                      >
+                        {card.cta}
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -204,7 +314,10 @@ export default function Home() {
         </section>
 
         {/* INTERACTIVE PRODUCT CONFIGURATOR */}
-        <ProductConfigurator />
+        <ProductConfigurator
+          modelId={selectedModel}
+          onModelChange={setSelectedModel}
+        />
 
         {/* TECHNICAL SPECIFICATIONS */}
         <section
@@ -212,22 +325,47 @@ export default function Home() {
           className="border-t border-white/10 bg-[#090B0E] py-24 scroll-mt-16"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
-                {t.specs.eyebrow}
-              </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                {t.specs.title}
-              </h2>
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
+                  {t.specs.eyebrow}
+                </p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                  {t.specs.title}
+                </h2>
+              </div>
+
+              <div className="inline-flex rounded-full border border-white/15 bg-white/[0.03] p-1 self-start">
+                {(["v1", "s1"] as ModelId[]).map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setSpecsModel(id)}
+                    className={`rounded-full px-5 py-2 text-xs font-semibold transition cursor-pointer ${
+                      specsModel === id
+                        ? id === "s1"
+                          ? "bg-sky-400 text-zinc-950"
+                          : "bg-white text-zinc-950"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    {t.specs.tabs[id]}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="mt-12 grid gap-6 md:grid-cols-2">
-              {t.specs.groups.map((group) => (
+              {t.specs.byModel[specsModel].map((group) => (
                 <div
                   key={group.category}
                   className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-7"
                 >
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">
+                  <h3
+                    className={`font-mono text-xs font-semibold uppercase tracking-[0.18em] ${
+                      specsModel === "s1" ? "text-sky-400" : "text-emerald-400"
+                    }`}
+                  >
                     {group.category}
                   </h3>
                   <dl className="mt-5 divide-y divide-white/10 text-sm">
@@ -287,6 +425,9 @@ export default function Home() {
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-xs text-zinc-400">
+            <a href="#models" className="hover:text-white transition">
+              {t.nav.models}
+            </a>
             <a href="#features" className="hover:text-white transition">
               {t.nav.capabilities}
             </a>
@@ -294,7 +435,7 @@ export default function Home() {
               {t.nav.solutions}
             </a>
             <a href="#shop" className="hover:text-white transition">
-              {t.footer.orderV1}
+              {t.footer.orderNow}
             </a>
             <a href="#specs" className="hover:text-white transition">
               {t.nav.specs}

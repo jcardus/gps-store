@@ -142,10 +142,10 @@ export function CartDrawer() {
           ) : step === "cart" ? (
             <div className="space-y-4">
               {items.map((item) => {
-                const { kit, plan } = getCartItemDetails(item);
-                const kitCopy = cfg.kits[item.kitId];
+                const { model, kit, plan } = getCartItemDetails(item);
+                const kitCopy = cfg.kitsByModel[item.modelId][item.kitId];
                 const regionCopy = cfg.regions[item.regionId];
-                const planCopy = cfg.plans[item.planId];
+                const planCopy = cfg.plansByModel[item.modelId][item.planId];
                 return (
                   <div
                     key={item.id}
@@ -153,9 +153,11 @@ export function CartDrawer() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h3 className="text-sm font-semibold text-white">
-                          Kestrel V1 — {kitCopy.name}
-                        </h3>
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-sm font-semibold text-white">
+                            {model.name} — {kitCopy.name}
+                          </h3>
+                        </div>
                         <p className="mt-1 text-xs text-zinc-400">
                           {regionCopy.label} • {planCopy.name}
                         </p>

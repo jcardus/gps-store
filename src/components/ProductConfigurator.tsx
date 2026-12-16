@@ -10,20 +10,31 @@ import {
   ShoppingBag,
   Globe,
   Cpu,
+  Satellite,
 } from "lucide-react";
 import {
-  KIT_OPTIONS,
-  PLAN_OPTIONS,
+  PRODUCT_MODELS,
   REGION_OPTIONS,
+  getModelKits,
+  getModelPlans,
   getVolumeDiscountRate,
   type KitOption,
+  type ModelId,
   type PlanOption,
   type RegionOption,
 } from "@/data/product";
 import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
 
-export function ProductConfigurator() {
+interface ProductConfiguratorProps {
+  modelId: ModelId;
+  onModelChange: (modelId: ModelId) => void;
+}
+
+export function ProductConfigurator({
+  modelId,
+  onModelChange,
+}: ProductConfiguratorProps) {
   const { addItem } = useCart();
   const { t } = useLanguage();
   const c = t.configurator;
@@ -34,8 +45,12 @@ export function ProductConfigurator() {
   const [quantity, setQuantity] = useState<number>(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
-  const selectedKit = KIT_OPTIONS.find((k) => k.id === kitId)!;
-  const selectedPlan = PLAN_OPTIONS.find((p) => p.id === planId)!;
+  const model = PRODUCT_MODELS[modelId];
+  const kits = getModelKits(modelId);
+  const plans = getModelPlans(modelId);
+
+  const selectedKit = kits.find((k) => k.id === kitId) ?? kits[0];
+  const selectedPlan = plans.find((p) => p.id === planId) ?? plans[0];
 
   const discountRate = getVolumeDiscountRate(quantity);
   const hardwareSubtotal = selectedKit.price * quantity;
@@ -44,8 +59,10 @@ export function ProductConfigurator() {
   const monthlyRecurring = selectedPlan.monthlyPrice * quantity;
   const formattedDue = hardwareDueToday.toFixed(2).replace(/\.00$/, "");
 
+  const isStarlink = modelId === "s1";
+
   const handleAddToCart = () => {
-    addItem({ kitId, planId, regionId, quantity });
+    addItem({ modelId, kitId, planId, regionId, quantity });
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 1800);
   };
@@ -69,6 +86,61 @@ export function ProductConfigurator() {
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left column: configuration steps */}
           <div className="space-y-10 lg:col-span-7">
+            {/* Step 0: Tracker Model Selector */}
+            <div>
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-300">
+                  {c.modelStepTitle}
+                </h3>
+                <span className="font-mono text-xs text-zinc-500">
+                  {c.modelStepNote}
+                </span>
+              </div>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                {(["v1", "s1"] as ModelId[]).map((id) => {
+                  const active = modelId === id;
+                  const tab = c.modelTabs[id];
+                  const isS1 = id === "s1";
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => onModelChange(id)}
+                      className={`rounded-2xl border p-5 text-left transition cursor-pointer ${
+                        active
+                          ? isS1
+                            ? "border-sky-400/70 bg-sky-500/[0.08] shadow-[0_0_0_1px_rgba(56,189,248,0.25)]"
+                            : "border-emerald-400/70 bg-emerald-500/[0.07] shadow-[0_0_0_1px_rgba(52,211,153,0.25)]"
+                          : "border-white/10 bg-white/[0.02] hover:border-white/25"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-base font-semibold text-white">
+                          {tab.name}
+                        </span>
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                            isS1
+                              ? "bg-sky-500/15 text-sky-300"
+                              : "bg-emerald-500/15 text-emerald-300"
+                          }`}
+                        >
+                          {isS1 && <Satellite className="h-3 w-3" />}
+                          {tab.badge}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                        {tab.tagline}
+                      </p>
+                      <div className="mt-3 font-mono text-xs font-semibold text-white">
+                        {tab.priceLabel}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Step 1: Hardware Kit */}
             <div>
               <div className="flex items-center justify-between">
@@ -80,9 +152,9 @@ export function ProductConfigurator() {
                 </span>
               </div>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                {KIT_OPTIONS.map((kit) => {
+                {kits.map((kit) => {
                   const active = kit.id === kitId;
-                  const kitCopy = c.kits[kit.id];
+                  const kitCopy = c.kitsByModel[modelId][kit.id];
                   return (
                     <button
                       key={kit.id}
@@ -188,9 +260,9 @@ export function ProductConfigurator() {
                 </span>
               </div>
               <div className="mt-4 space-y-3">
-                {PLAN_OPTIONS.map((plan) => {
+                {plans.map((plan) => {
                   const active = plan.id === planId;
-                  const planCopy = c.plans[plan.id];
+                  const planCopy = c.plansByModel[modelId][plan.id];
                   return (
                     <button
                       key={plan.id}
@@ -296,12 +368,23 @@ export function ProductConfigurator() {
             <div className="rounded-3xl border border-white/15 bg-[#12161D] p-6 sm:p-8 shadow-2xl">
               <div className="flex items-center justify-between border-b border-white/10 pb-5">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-emerald-400">
-                    <Cpu className="h-3.5 w-3.5" />
+                  <span
+                    className={`inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider ${
+                      isStarlink ? "text-sky-400" : "text-emerald-400"
+                    }`}
+                  >
+                    {isStarlink ? (
+                      <Satellite className="h-3.5 w-3.5" />
+                    ) : (
+                      <Cpu className="h-3.5 w-3.5" />
+                    )}
                     {c.inStock}
                   </span>
                   <h3 className="mt-1 text-xl font-semibold text-white">
-                    Kestrel V1
+                    {model.name}{" "}
+                    <span className="text-xs font-mono font-normal text-zinc-400">
+                      ({c.modelTabs[modelId].badge})
+                    </span>
                   </h3>
                 </div>
                 <div className="text-right">
@@ -314,9 +397,15 @@ export function ProductConfigurator() {
 
               <dl className="mt-5 space-y-3 text-sm">
                 <div className="flex justify-between gap-4">
+                  <dt className="text-zinc-400">{c.modelLabel}</dt>
+                  <dd className="font-medium text-white text-right">
+                    {model.name}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
                   <dt className="text-zinc-400">{c.hardwareKitLabel}</dt>
                   <dd className="font-medium text-white text-right">
-                    {c.kits[kitId].name} × {quantity}
+                    {c.kitsByModel[modelId][kitId].name} × {quantity}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
@@ -328,7 +417,7 @@ export function ProductConfigurator() {
                 <div className="flex justify-between gap-4">
                   <dt className="text-zinc-400">{c.connectivityPlanLabel}</dt>
                   <dd className="font-medium text-white text-right">
-                    {c.plans[planId].name}
+                    {c.plansByModel[modelId][planId].name}
                   </dd>
                 </div>
 

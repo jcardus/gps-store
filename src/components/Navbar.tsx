@@ -20,7 +20,10 @@ export function Navbar() {
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+        <nav className="hidden md:flex items-center gap-7 text-sm text-zinc-400">
+          <a href="#models" className="hover:text-white transition">
+            {t.nav.models}
+          </a>
           <a href="#features" className="hover:text-white transition">
             {t.nav.capabilities}
           </a>
