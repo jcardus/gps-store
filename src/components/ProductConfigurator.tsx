@@ -10,7 +10,8 @@ import {
   ShoppingBag,
   Globe,
   Cpu,
-  Satellite,
+  Anchor,
+  Wifi,
 } from "lucide-react";
 import {
   PRODUCT_MODELS,
@@ -59,7 +60,7 @@ export function ProductConfigurator({
   const monthlyRecurring = selectedPlan.monthlyPrice * quantity;
   const formattedDue = hardwareDueToday.toFixed(2).replace(/\.00$/, "");
 
-  const isStarlink = modelId === "s1";
+  const isMarine = modelId === "s1";
 
   const handleAddToCart = () => {
     addItem({ modelId, kitId, planId, regionId, quantity });
@@ -125,7 +126,7 @@ export function ProductConfigurator({
                               : "bg-emerald-500/15 text-emerald-300"
                           }`}
                         >
-                          {isS1 && <Satellite className="h-3 w-3" />}
+                          {isS1 && <Anchor className="h-3 w-3" />}
                           {tab.badge}
                         </span>
                       </div>
@@ -198,58 +199,72 @@ export function ProductConfigurator({
               </div>
             </div>
 
-            {/* Step 2: Regional LTE Variant */}
-            <div>
-              <div className="flex items-center justify-between">
+            {/* Step 2: Regional LTE Variant (V1) OR Global Wi-Fi Marine Notice (S1) */}
+            {model.requiresCellularRegion ? (
+              <div>
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-300">
+                    {c.step2Title}
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500">
+                    <Globe className="h-3.5 w-3.5" />
+                    {c.fallbackNote}
+                  </span>
+                </div>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {REGION_OPTIONS.map((region) => {
+                    const active = region.id === regionId;
+                    const regionCopy = c.regions[region.id];
+                    return (
+                      <button
+                        key={region.id}
+                        type="button"
+                        onClick={() => setRegionId(region.id)}
+                        className={`rounded-xl border p-4 text-left transition cursor-pointer ${
+                          active
+                            ? "border-emerald-400/70 bg-emerald-500/[0.07]"
+                            : "border-white/10 bg-white/[0.02] hover:border-white/25"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm font-semibold text-white">
+                            {regionCopy.label}
+                          </span>
+                          <span
+                            className={`h-4 w-4 rounded-full border flex items-center justify-center ${
+                              active
+                                ? "border-emerald-400 bg-emerald-400"
+                                : "border-zinc-600"
+                            }`}
+                          >
+                            {active && (
+                              <span className="h-1.5 w-1.5 rounded-full bg-zinc-950" />
+                            )}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 font-mono text-[11px] text-zinc-400">
+                          {regionCopy.bands}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : (
+              <div>
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-300">
-                  {c.step2Title}
+                  {c.globalMarineTitle}
                 </h3>
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500">
-                  <Globe className="h-3.5 w-3.5" />
-                  {c.fallbackNote}
-                </span>
+                <div className="mt-4 flex items-start gap-3.5 rounded-2xl border border-sky-400/35 bg-sky-500/[0.07] p-4">
+                  <Wifi className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" />
+                  <p className="text-xs leading-relaxed text-zinc-300">
+                    {c.globalMarineNote}
+                  </p>
+                </div>
               </div>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {REGION_OPTIONS.map((region) => {
-                  const active = region.id === regionId;
-                  const regionCopy = c.regions[region.id];
-                  return (
-                    <button
-                      key={region.id}
-                      type="button"
-                      onClick={() => setRegionId(region.id)}
-                      className={`rounded-xl border p-4 text-left transition cursor-pointer ${
-                        active
-                          ? "border-emerald-400/70 bg-emerald-500/[0.07]"
-                          : "border-white/10 bg-white/[0.02] hover:border-white/25"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-semibold text-white">
-                          {regionCopy.label}
-                        </span>
-                        <span
-                          className={`h-4 w-4 rounded-full border flex items-center justify-center ${
-                            active
-                              ? "border-emerald-400 bg-emerald-400"
-                              : "border-zinc-600"
-                          }`}
-                        >
-                          {active && (
-                            <span className="h-1.5 w-1.5 rounded-full bg-zinc-950" />
-                          )}
-                        </span>
-                      </div>
-                      <p className="mt-1.5 font-mono text-[11px] text-zinc-400">
-                        {regionCopy.bands}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            )}
 
-            {/* Step 3: Connectivity Plan */}
+            {/* Step 3: Connectivity / Cloud Plan */}
             <div>
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-300">
@@ -370,21 +385,18 @@ export function ProductConfigurator({
                 <div>
                   <span
                     className={`inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider ${
-                      isStarlink ? "text-sky-400" : "text-emerald-400"
+                      isMarine ? "text-sky-400" : "text-emerald-400"
                     }`}
                   >
-                    {isStarlink ? (
-                      <Satellite className="h-3.5 w-3.5" />
+                    {isMarine ? (
+                      <Anchor className="h-3.5 w-3.5" />
                     ) : (
                       <Cpu className="h-3.5 w-3.5" />
                     )}
                     {c.inStock}
                   </span>
                   <h3 className="mt-1 text-xl font-semibold text-white">
-                    {model.name}{" "}
-                    <span className="text-xs font-mono font-normal text-zinc-400">
-                      ({c.modelTabs[modelId].badge})
-                    </span>
+                    {model.name}
                   </h3>
                 </div>
                 <div className="text-right">
@@ -411,7 +423,9 @@ export function ProductConfigurator({
                 <div className="flex justify-between gap-4">
                   <dt className="text-zinc-400">{c.cellularVariantLabel}</dt>
                   <dd className="font-medium text-white text-right">
-                    {c.regions[regionId].label}
+                    {model.requiresCellularRegion
+                      ? c.regions[regionId].label
+                      : c.globalMarineSummary}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">

@@ -159,7 +159,10 @@ export function CartDrawer() {
                           </h3>
                         </div>
                         <p className="mt-1 text-xs text-zinc-400">
-                          {regionCopy.label} • {planCopy.name}
+                          {model.requiresCellularRegion
+                            ? regionCopy.label
+                            : cfg.globalMarineSummary}{" "}
+                          • {planCopy.name}
                         </p>
                         {plan.monthlyPrice > 0 && (
                           <p className="mt-1 font-mono text-[11px] text-emerald-400">

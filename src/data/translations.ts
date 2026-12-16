@@ -51,6 +51,7 @@ export interface TranslationBundle {
     title: string;
     personalTab: string;
     fleetTab: string;
+    marineTab: string;
     personal: {
       heading: string;
       desc: string;
@@ -69,12 +70,27 @@ export interface TranslationBundle {
       accSubtitle: string;
       feed: { time: string; event: string }[];
     };
+    marine: {
+      heading: string;
+      desc: string;
+      cards: { title: string; desc: string }[];
+      vehicleName: string;
+      telemetrySubtitle: string;
+      accSubtitle: string;
+      feed: { time: string; event: string }[];
+    };
     hud: {
       armed: string;
       immobilized: string;
+      anchorWatch: string;
+      anchorAlarm: string;
       voltageLabel: string;
       voltageSub: string;
+      houseBankLabel: string;
+      houseBankSub: string;
       ignitionLabel: string;
+      bilgeLabel: string;
+      bilgeDry: string;
       locked: string;
       on: string;
       off: string;
@@ -85,6 +101,10 @@ export interface TranslationBundle {
       relaySubtitle: string;
       restorePower: string;
       cutPower: string;
+      anchorTitle: string;
+      anchorSubtitle: string;
+      clearAnchor: string;
+      testAnchor: string;
     };
   };
   inBox: {
@@ -110,6 +130,9 @@ export interface TranslationBundle {
     oneTime: string;
     step2Title: string;
     fallbackNote: string;
+    globalMarineTitle: string;
+    globalMarineNote: string;
+    globalMarineSummary: string;
     step3Title: string;
     noContracts: string;
     step4Title: string;
@@ -215,7 +238,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     nav: {
       models: "Models",
       capabilities: "Capabilities",
-      solutions: "Personal & Fleet",
+      solutions: "Land & Marine",
       specs: "Tech Specs",
       faq: "FAQ",
       configureCta: "Configure",
@@ -223,117 +246,118 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       openCartAria: "Open shopping cart",
     },
     hero: {
-      badge: "Kestrel V1 (4G LTE) & New Kestrel S1 (Starlink Satellite)",
-      titleStart: "Know where every vehicle is.",
-      titleMuted: "Even beyond cell coverage.",
+      badge: "Kestrel V1 (4G LTE Vehicles) & New Kestrel S1 Marine (Starlink Wi-Fi Boats)",
+      titleStart: "Track every vehicle and vessel.",
+      titleMuted: "On land and offshore.",
       subtitle:
-        "Industrial-grade 4G LTE and Starlink satellite GPS telemetry built for personal anti-theft, overland expeditions, and commercial fleets — with optional no-contract plans.",
+        "Industrial-grade 4G LTE tracking for cars and fleets, plus our new Wi-Fi + GPS marine tracker that connects straight to your boat's Starlink — with zero SIM cards required.",
       primaryCta: "Compare Models",
       secondaryCta: "Configure & Order",
       imageAlt: "Kestrel V1 compact matte-black 4G LTE GPS vehicle tracker",
       stats: [
-        { label: "Connectivity", value: "4G LTE & Starlink LEO" },
+        { label: "Land & Sea", value: "4G LTE & Starlink Wi-Fi" },
         { label: "Voltage Range", value: "DC 9V – 90V" },
-        { label: "Weather Seal", value: "IP66 / IP67 Sealed" },
+        { label: "Weather Seal", value: "IP66 / IP68 Marine" },
         { label: "Starting From", value: "$79 USD" },
       ],
     },
     lineup: {
       eyebrow: "Hardware Lineup",
-      title: "Choose the right tracker for your terrain",
+      title: "Two purpose-built trackers for road and sea",
       subtitle:
-        "Every Kestrel unit shares our 9–90V wide-voltage architecture, remote immobilization, and open-protocol freedom. Step up to Kestrel S1 when your routes leave cellular towers behind.",
+        "Choose Kestrel V1 for 24/7 cellular anti-theft and road fleets, or Kestrel S1 Marine for offshore boats running Starlink Mini, Roam, or Maritime — with zero cellular SIM fees.",
       cards: [
         {
           id: "v1",
-          badge: "4G LTE Flagship",
+          badge: "4G LTE • Land Vehicles",
           name: "Kestrel V1",
           tagline:
-            "Ultra-compact IP66 4G LTE tracker for daily drivers, motorcycles, e-bikes, and urban/highway fleets.",
+            "Ultra-compact IP66 4G LTE tracker for cars, motorcycles, e-bikes, and commercial road fleets.",
           priceFrom: "From $79",
           imageAlt: "Kestrel V1 4G LTE vehicle GPS tracker",
           highlights: [
             "4G LTE Cat 1 + automatic 2G/3G fallback",
             "IP66 weatherproof • 90 × 33.8 × 16.6 mm (54 g)",
             "Multi-GNSS (GPS, BDS, GLONASS, QZSS) + 16 MB Flash",
-            "DC 9V–90V input + 120 mAh tamper backup cell",
+            "Remote fuel/power cut-off + 120 mAh tamper backup",
           ],
           cta: "Configure Kestrel V1",
         },
         {
           id: "s1",
-          badge: "NEW • Starlink Satellite",
-          name: "Kestrel S1",
+          badge: "NEW • Starlink Wi-Fi Boats",
+          name: "Kestrel S1 Marine",
           tagline:
-            "Dual-mode Starlink Direct-to-Cell, Starlink Mini/Dish bridge & 4G LTE tracker for off-grid, overland, and remote fleets.",
-          priceFrom: "From $199",
-          imageAlt: "Kestrel S1 Starlink satellite and 4G LTE vehicle GPS tracker",
+            "Pure Wi-Fi + dual-band GPS boat tracker built for Starlink Mini, Roam & Maritime. Zero SIM card, zero roaming fees offshore.",
+          priceFrom: "From $129",
+          imageAlt: "Kestrel S1 Marine Starlink Wi-Fi and GPS boat tracker",
           highlights: [
-            "Starlink Direct-to-Cell LEO + Starlink Dish Wi-Fi bridge + 4G LTE",
-            "Rugged IP67 submersion-rated • 104 × 46 × 22 mm (98 g)",
-            "Dual-band L1+L5 GNSS + 6-axis IMU + 32 MB Flash",
-            "DC 9V–90V input + 450 mAh LiFePO4 backup (~2h)",
+            "Direct Wi-Fi uplink to Starlink Mini/Dish & marina Wi-Fi ($0 SIM)",
+            "IP68 salt-spray sealed + conformal-coated PCB (one global SKU)",
+            "Anchor-drag alarm, house bank (9–90V) & bilge float inputs",
+            "32 MB offline passage logger + 450 mAh LiFePO4 backup",
           ],
-          cta: "Configure Kestrel S1",
+          cta: "Configure Kestrel S1 Marine",
         },
       ],
     },
     features: {
       eyebrow: "Hardware Engineering",
-      title: "Built like automotive equipment, not a disposable gadget.",
+      title: "Built for engine bays and salt water, not desk drawers.",
       subtitle:
-        "Whether you choose Kestrel V1 on 4G LTE or Kestrel S1 with Starlink satellite failover, every unit is engineered for harsh under-hood and off-grid environments.",
+        "Every Kestrel device combines wide-voltage surge protection, multi-constellation GNSS, offline Flash memory, and open-protocol freedom.",
       pillars: [
         {
-          title: "4G LTE + Starlink Satellite Failover",
-          desc: "Kestrel V1 delivers 4G LTE with 2G/3G fallback; Kestrel S1 adds Starlink Direct-to-Cell and Starlink Mini/Dish Wi-Fi bridging for zero dead zones.",
+          title: "4G LTE on Land, Starlink Wi-Fi at Sea",
+          desc: "Kestrel V1 keeps cars and trucks online over 4G LTE; Kestrel S1 Marine rides your boat's onboard Starlink Wi-Fi offshore with zero cellular SIMs.",
         },
         {
           title: "Multi-Constellation GNSS",
-          desc: "Simultaneous GPS, BeiDou, GLONASS, Galileo, and QZSS reception delivers rapid cold starts and pinpoint accuracy.",
+          desc: "Simultaneous GPS, Galileo, BeiDou, GLONASS, and QZSS reception delivers rapid locks in urban canyons and open ocean.",
         },
         {
           title: "9V – 90V Wide Voltage",
-          desc: "Direct hardwire into 12V cars and motorcycles, 24V commercial trucks, or 48V–72V e-bikes and industrial equipment.",
+          desc: "Wire directly to 12V cars, 24V trucks, 48V marine house banks, or 72V electric craft with zero external converters.",
         },
         {
-          title: "IP66 / IP67 Sealed Enclosures",
-          desc: "Engineered to withstand road spray, dust, pressure washes, river crossings, and extreme under-hood temperatures.",
+          title: "IP66 Automotive / IP68 Marine",
+          desc: "Sealed enclosures built for pressure washes, salt spray, bilge humidity, and extreme under-hood temperatures.",
         },
         {
-          title: "Offline Flash + Tamper Backup Cell",
-          desc: "Up to 32 MB Flash logs waypoints in tunnels and fires instant tamper alerts from the built-in backup battery if wires are cut.",
+          title: "Offline Flash + Tamper Backup",
+          desc: "Up to 32 MB Flash logs routes in tunnels or when Starlink is turned off, auto-syncing the moment connectivity returns.",
         },
         {
-          title: "Open Protocol & FOTA Updates",
-          desc: "Use Kestrel Cloud or point directly to Traccar, Plaspy, or your own server — with over-the-air firmware upgrades.",
+          title: "Open Protocol & Zero Lock-In",
+          desc: "Use Kestrel Cloud or stream directly to Traccar, Signal K, Home Assistant, Plaspy, or your own MQTT/TCP server.",
         },
       ],
     },
     solutions: {
-      eyebrow: "One Hardware Platform",
-      title: "Engineered for personal security & commercial fleets",
+      eyebrow: "Land & Marine Telemetry",
+      title: "Built for personal cars, commercial fleets & offshore boats",
       personalTab: "Personal Anti-Theft",
       fleetTab: "Commercial Fleets",
+      marineTab: "Boats & Marine",
       personal: {
-        heading: "Invisible protection for cars, motorcycles, e-bikes & overlanders.",
-        desc: "Hide Kestrel V1 inside motorcycle fairings or dashboards, or equip expedition rigs and boats with Kestrel S1 for continuous Starlink tracking far beyond cell towers.",
+        heading: "Invisible 4G LTE protection for cars, motorcycles & e-bikes.",
+        desc: "At just 90 × 33.8 × 16.6 mm and 54 grams, Kestrel V1 vanishes inside motorcycle fairings, under dashboards, or inside high-voltage e-bike frames (9V–90V).",
         cards: [
           {
             title: "Instant Tow & Impact Alerts",
-            desc: "Multi-axis motion sensors detect vibration, tilt, or unauthorized movement the second it happens.",
+            desc: "3D accelerometer detects vibration, tilt, or unauthorized movement the second it happens.",
           },
           {
             title: "Remote Engine Cut-Off",
-            desc: "Safely disable fuel or starter power from your phone over 4G LTE or Starlink satellite.",
+            desc: "Safely disable fuel or starter power from your phone if your vehicle is stolen.",
           },
           {
             title: "Battery Tamper Backup",
-            desc: "Internal backup battery fires an immediate power-cut alert if main vehicle wires are severed.",
+            desc: "Internal 120 mAh backup battery fires an immediate power-cut alert if wires are severed.",
           },
           {
-            title: "Off-Grid Starlink Ready",
-            desc: "Kestrel S1 stays reachable across mountains, deserts, and coastal routes with zero cellular service.",
+            title: "Multi-GNSS Precision",
+            desc: "GPS + BeiDou + GLONASS + QZSS locks fast even in dense urban canyons.",
           },
         ],
         vehicleName: "2024 Porsche Macan S",
@@ -355,8 +379,8 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         ],
       },
       fleet: {
-        heading: "Standardize every asset from urban vans to remote machinery.",
-        desc: "Mix Kestrel V1 for metro routes and Kestrel S1 for remote mining, forestry, maritime, and cross-country logistics — all managed in one dashboard or your existing Traccar/ERP server.",
+        heading: "Standardize every road asset from 12V vans to 72V machinery.",
+        desc: "Eliminate mixed hardware inventories. Kestrel V1 handles 9–90V DC natively, logs routes offline in 16 MB flash memory, and streams to Kestrel Fleet Pro or your existing Traccar/ERP server.",
         cards: [
           {
             title: "Driver Behavior Scoring",
@@ -367,38 +391,83 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
             desc: "Accurate engine-on/off runtime tracking for maintenance schedules and fuel audits.",
           },
           {
-            title: "Starlink Remote Failover",
-            desc: "Deploy Kestrel S1 on remote sites to keep live telemetry flowing when cellular drops.",
+            title: "Dual-Server & FOTA",
+            desc: "Simultaneous backup server reporting and zero-touch over-the-air firmware updates.",
           },
           {
             title: "Automated Geofencing",
             desc: "Instant yard arrival/departure timestamps and after-hours movement rules.",
           },
         ],
-        vehicleName: "Fleet Unit #042 — Overland Support",
-        telemetrySubtitle: "KESTREL S1 • STARLINK LEO LINK • 18 SATELLITES",
-        accSubtitle: "58 km/h • Remote Corridor",
+        vehicleName: "Fleet Unit #042 — Sprinter 2500",
+        telemetrySubtitle: "KESTREL V1 • 4G LTE (-68 dBm) • 14 SATELLITES",
+        accSubtitle: "58 km/h • Route 9",
         feed: [
           {
             time: "Just now",
-            event: "Starlink Direct-to-Cell active — 0% packet loss",
+            event: "Driver Score: 97/100 — Zero harsh braking events",
           },
           {
             time: "18m ago",
-            event: "Entered Geofence — North Mining Depot Gate 2",
+            event: "Entered Geofence — West Logistics Hub Dock 4",
           },
           {
             time: "1h ago",
-            event: "Driver Score: 97/100 — Zero harsh braking events",
+            event: "16 MB Offline Buffer synced (0 dropped packets)",
+          },
+        ],
+      },
+      marine: {
+        heading: "Offshore boat tracking over your Starlink — zero SIM card.",
+        desc: "Cell towers vanish 10 miles offshore. Kestrel S1 Marine connects straight to your boat's Starlink Mini, Roam, or Maritime Wi-Fi to stream live SOG/COG, anchor watch, house battery voltage, and bilge alerts anywhere on earth.",
+        cards: [
+          {
+            title: "Anchor-Drag Watch",
+            desc: "Set your swing radius when anchored and receive an instant push alert if your vessel drifts.",
+          },
+          {
+            title: "Bilge & Shore-Power Alerts",
+            desc: "Dedicated marine inputs monitor high-water float switches and dock shore-power loss.",
+          },
+          {
+            title: "12V / 24V / 48V House Bank",
+            desc: "Continuous battery bank voltage telemetry warns you before a low-voltage shutdown.",
+          },
+          {
+            title: "32 MB Passage Logger",
+            desc: "Turn Starlink off overnight to save amps — S1 logs every mile and auto-uploads when Wi-Fi returns.",
+          },
+        ],
+        vehicleName: "S/V Albatross — Lagoon 42",
+        telemetrySubtitle: "KESTREL S1 MARINE • STARLINK MINI WI-FI (-52 dBm) • 18 SAT",
+        accSubtitle: "Dry • Float OK",
+        feed: [
+          {
+            time: "Just now",
+            event: "Starlink Wi-Fi Active — 37.804°N, 122.465°W • SOG 0.2 kn",
+          },
+          {
+            time: "14m ago",
+            event: "Anchor Watch Armed — 35m swing radius (0m drift)",
+          },
+          {
+            time: "3h ago",
+            event: "Passage synced via Starlink (42.6 nm logged, 0 dropped)",
           },
         ],
       },
       hud: {
         armed: "ARMED",
         immobilized: "IMMOBILIZED",
+        anchorWatch: "ANCHOR WATCH",
+        anchorAlarm: "DRAG ALERT",
         voltageLabel: "Voltage Input",
         voltageSub: "9–90V Nominal",
+        houseBankLabel: "House Bank",
+        houseBankSub: "24V LiFePO4 OK",
         ignitionLabel: "ACC Ignition",
+        bilgeLabel: "Bilge Sensor",
+        bilgeDry: "DRY",
         locked: "LOCKED",
         on: "ON",
         off: "OFF",
@@ -409,51 +478,59 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         relaySubtitle: "Test the remote fuel/power cut-off command",
         restorePower: "Restore Power",
         cutPower: "Cut Fuel / Power",
+        anchorTitle: "Interactive Anchor Watch",
+        anchorSubtitle: "Simulate an offshore anchor-drag alert over Starlink",
+        clearAnchor: "Reset Anchor Watch",
+        testAnchor: "Simulate Drift Alert",
       },
     },
     inBox: {
       eyebrow: "Ready to Install",
       title: "Everything you need in one compact kit",
       subtitle:
-        "Conceal Kestrel V1 or S1 in 15 minutes using the color-coded 4-pin harness. Upgrade to the Immobilizer Pro Kit to include the 12V/24V cut-off relay for remote engine lockouts.",
+        "Install Kestrel V1 in 15 minutes with the color-coded 4-pin harness, or wire Kestrel S1 Marine to your boat's 12V/24V/48V panel and join your Starlink Wi-Fi in 30 seconds.",
       imageAlt:
         "Kestrel hardware kit flat-lay including tracker, wiring harness, cut-off relay, and Nano SIM",
       items: [
-        "Kestrel V1 (IP66) or Kestrel S1 Starlink (IP67) pre-tested tracker",
-        "Braided 4-Pin Power (9–90V), Ground, ACC Ignition & Relay Harness",
-        "External Low-Profile Sky-View Antenna (included with Kestrel S1)",
-        "Optional 12V/24V Remote Fuel/Power Cut-Off Relay & Socket",
-        "Pre-installed Kestrel Multi-Carrier / Starlink-ready Nano SIM (optional)",
+        "Kestrel V1 (4G LTE IP66) or Kestrel S1 Marine (Starlink Wi-Fi IP68)",
+        "Power (9–90V), Ground & Digital Sensor Harness (Tinned Marine on S1)",
+        "Optional Cut-Off Relay (V1) or Bilge Float Switch & Deck GNSS Antenna (S1)",
+        "3M VHB Mounting Pads / 316 Stainless Marine Bracket",
+        "Open-Protocol Setup Guide (Kestrel Cloud, Traccar & Signal K)",
       ],
       warranty: "2-Year Hardware Warranty",
-      unlocked: "Carrier-Unlocked Hardware",
+      unlocked: "Open Protocol • Zero Lock-In",
     },
     configurator: {
       eyebrow: "Configure & Order",
       title: "Build your Kestrel setup",
       subtitle:
-        "Choose Kestrel V1 (4G LTE) or Kestrel S1 (Starlink Satellite + 4G LTE). Mix and match in your cart — fleet discounts apply automatically to total units.",
+        "Choose Kestrel V1 (4G LTE for vehicles) or Kestrel S1 Marine (Wi-Fi + GPS for boats with Starlink). Mix and match in your cart — volume discounts apply to total units.",
       modelStepTitle: "0. Select Tracker Model",
-      modelStepNote: "V1 Cellular or S1 Starlink",
+      modelStepNote: "V1 Land (4G LTE) or S1 Marine (Starlink Wi-Fi)",
       modelTabs: {
         v1: {
           name: "Kestrel V1",
-          badge: "4G LTE",
-          tagline: "Ultra-compact IP66 tracker for everyday & fleet vehicles",
+          badge: "4G LTE • Land",
+          tagline: "Ultra-compact IP66 tracker for cars, bikes & road fleets",
           priceLabel: "From $79",
         },
         s1: {
-          name: "Kestrel S1",
-          badge: "Starlink + 4G",
-          tagline: "Off-grid Starlink LEO satellite + Dish bridge + IP67 rugged",
-          priceLabel: "From $199",
+          name: "Kestrel S1 Marine",
+          badge: "Starlink Wi-Fi • Boats",
+          tagline: "Wi-Fi + GPS marine tracker for Starlink boats — zero SIM",
+          priceLabel: "From $129",
         },
       },
       step1Title: "1. Choose Hardware Kit",
       oneTime: "One-time purchase",
       step2Title: "2. Cellular Region",
-      fallbackNote: "4G LTE + fallback",
-      step3Title: "3. Connectivity & Tracking App (Optional)",
+      fallbackNote: "4G LTE + 2G/3G fallback",
+      globalMarineTitle: "2. Global Marine Connectivity (No SIM Needed)",
+      globalMarineNote:
+        "One global hardware SKU. Connects directly to your boat's Starlink Mini / Roam / Maritime Wi-Fi or marina Wi-Fi (2.4 GHz) with BLE phone setup — no regional LTE bands or SIM cards required.",
+      globalMarineSummary: "Global Wi-Fi / Starlink (No SIM)",
+      step3Title: "3. Cloud & Alerts Plan (Optional)",
       noContracts: "No contracts",
       step4Title: "4. Quantity & Fleet Volume Savings",
       fleetDiscountActive: (pct) => `${pct}% Fleet Discount Active`,
@@ -466,13 +543,13 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       dueToday: "due today",
       modelLabel: "Tracker Model",
       hardwareKitLabel: "Hardware Kit",
-      cellularVariantLabel: "Cellular Variant",
-      connectivityPlanLabel: "Connectivity Plan",
+      cellularVariantLabel: "Connectivity",
+      connectivityPlanLabel: "Cloud / App Plan",
       fleetSavingsLabel: (pct) => `Fleet Volume Savings (${pct}%)`,
       estimatedShipping: "Estimated Shipping",
       freeExpress: "Free Express",
       standardShipping: "$9 Standard",
-      optionalPlanTitle: "Optional Connectivity Plan",
+      optionalPlanTitle: "Optional Cloud Plan",
       after30Days: (monthly) => `$${monthly}/mo after 30 days`,
       optionalPlanNote:
         "First 30 days included free. Activate only when installed — pause or cancel anytime.",
@@ -508,26 +585,26 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         },
         s1: {
           essential: {
-            name: "Overland Essential Kit",
+            name: "Marine Essential Kit",
             tagline:
-              "Starlink + 4G LTE tracker with external high-gain sky-view antenna",
+              "IP68 Starlink Wi-Fi + GPS boat tracker with tinned marine wiring",
             includes: [
-              "Kestrel S1 Starlink + 4G LTE Tracker (IP67)",
-              "External Sky-View Satellite/GNSS SMA Antenna",
-              "4-Pin Power (9–90V) & ACC Ignition Harness",
-              "Starlink Mini / Dish Wi-Fi Bridge Setup Guide",
+              "Kestrel S1 Marine Wi-Fi + Dual-Band GNSS Tracker (IP68)",
+              "Tinned-Copper 12V/24V/48V Power & Sensor Harness",
+              "316 Stainless Mounting Bracket & Pads",
+              "Starlink Mini / Dish Wi-Fi Quick-Setup Guide",
             ],
           },
           immobilizer: {
-            name: "Satellite Immobilizer Pro Kit",
+            name: "Offshore Pro Kit",
             tagline:
-              "Adds heavy-duty remote cut-off relay & IP67 waterproof splice kit",
+              "Adds high-water bilge float sensor & external IP68 deck GNSS antenna",
             badge: "Most Popular",
             includes: [
-              "Everything in Overland Essential Kit",
-              "12V/24V Heavy-Duty Cut-Off Relay & Sealed Socket",
-              "IP67 Heat-Shrink Waterproof Splice Kit",
-              "Priority Fleet & Expedition Support",
+              "Everything in Marine Essential Kit",
+              "External IP68 Deck-Mount GNSS Antenna (3m Marine Cable)",
+              "High-Water Bilge Float Switch Sensor",
+              "Marine Adhesive Heat-Shrink Butt Connectors",
             ],
           },
         },
@@ -579,36 +656,36 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         },
         s1: {
           byo: {
-            name: "Hardware Only (BYO SIM / Starlink Dish)",
+            name: "Hardware Only — Open Server",
             tagline:
-              "Connect through your own Starlink Mini/Dish Wi-Fi or unlocked Nano SIM.",
+              "Uses your boat's Starlink or marina Wi-Fi. Zero monthly fees.",
             features: [
-              "Zero monthly fees — uses your Starlink dish or SIM",
-              "Open protocol (Traccar, Plaspy, MQTT/TCP)",
-              "USB-C & local Wi-Fi configuration",
+              "$0/mo forever — no SIM card required",
+              "Open protocol (Traccar, Signal K, MQTT, Home Assistant)",
+              "BLE & local Wi-Fi portal setup",
             ],
           },
           personal: {
-            name: "Kestrel Satellite Personal",
+            name: "Kestrel Marine Cloud",
             badge: "First 30 Days Free",
             tagline:
-              "4G LTE + Starlink Direct-to-Cell roaming SIM & iOS/Android app.",
+              "Live offshore map, anchor-drag & bilge alerts over your Starlink.",
             features: [
-              "Automatic cellular-to-Starlink LEO failover",
-              "Off-grid SOS, tow & power-cut satellite alerts",
-              "Remote engine immobilizer over LTE or Starlink",
+              "Live offshore SOG/COG tracking & shareable voyage link",
+              "Instant anchor-drag, bilge high-water & shore-power alerts",
+              "House battery voltage history & low-voltage warnings",
               "Cancel anytime — no annual contract",
             ],
           },
           fleet: {
-            name: "Kestrel Satellite Fleet Pro",
+            name: "Kestrel Charter & Fleet",
             tagline:
-              "Remote fleet dispatch, satellite ping failover & API webhooks.",
+              "Multi-vessel live chart, cruising zones & maintenance logs.",
             features: [
-              "5s LTE + continuous off-grid Starlink satellite pings",
-              "6-axis IMU harsh driving & rollover detection",
-              "Dual-server redundancy & REST/webhook telemetry",
-              "Consolidated billing for remote & mixed fleets",
+              "Live fleet chart for charter boats & workboats",
+              "Restricted reef/boundary geofence alerts",
+              "Engine-hour tracking & REST/webhook API",
+              "Consolidated vessel billing & captain roles",
             ],
           },
         },
@@ -619,7 +696,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       title: "Hardware Spec Sheets",
       tabs: {
         v1: "Kestrel V1 (4G LTE)",
-        s1: "Kestrel S1 (Starlink + 4G)",
+        s1: "Kestrel S1 Marine (Starlink Wi-Fi)",
       },
       byModel: {
         v1: [
@@ -710,86 +787,87 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         ],
         s1: [
           {
-            category: "Satellite & Cellular Connectivity",
+            category: "Starlink Wi-Fi & Setup",
             items: [
               {
-                label: "Starlink Direct-to-Cell",
-                value: "Built-in LEO satellite LTE band support with auto-failover",
+                label: "Wi-Fi Uplink",
+                value:
+                  "2.4 GHz 802.11 b/g/n client (Starlink Mini, Roam, Maritime & Marina Wi-Fi)",
               },
               {
-                label: "Starlink Dish Bridge",
-                value: "Dual-band Wi-Fi client for Starlink Mini & Standard Dish",
+                label: "SIM Requirement",
+                value: "None — 100% SIM-free, one global SKU",
               },
               {
-                label: "Cellular Modem",
-                value: "4G LTE Cat 1 + 2G/3G fallback (unlocked Nano SIM + eSIM)",
+                label: "Provisioning",
+                value: "Bluetooth LE mobile setup + local Wi-Fi portal (multi-SSID)",
               },
               {
-                label: "Antennas",
-                value: "Internal + External SMA sky-view satellite/GNSS antenna",
+                label: "Open Protocols",
+                value: "Kestrel Cloud, Traccar (OsmAnd/HTTP), Signal K & MQTT",
               },
             ],
           },
           {
-            category: "Positioning & Memory",
+            category: "Marine GNSS & Passage Memory",
             items: [
               {
                 label: "GNSS Constellations",
                 value: "Dual-band L1+L5 GPS, Galileo, BeiDou, GLONASS & QZSS",
               },
               {
-                label: "Tracking Modes",
-                value: "Real-time LTE, adaptive satellite interval & geofence",
+                label: "Marine Telemetry",
+                value: "Live SOG, COG, heading, anchor-drag swing radius & voyage logs",
               },
               {
-                label: "Offline Data Buffer",
-                value: "32 MB Flash memory (auto-syncs over LTE or Starlink)",
+                label: "Offline Passage Buffer",
+                value: "32 MB Flash memory (logs weeks offshore when Starlink is off)",
               },
               {
-                label: "Server Redundancy",
-                value: "Dual-server reporting + MQTT/REST & Traccar compatible",
+                label: "GNSS Antenna",
+                value: "Internal ceramic + External SMA port for IP68 deck antenna",
               },
             ],
           },
           {
-            category: "Power & Rugged Protection",
+            category: "Marine Power & Protection",
             items: [
               {
                 label: "Operating Voltage",
-                value: "DC 9V – 90V / 2.0A (4×4s, boats, trucks, off-grid rigs)",
+                value: "DC 9V – 90V (12V, 24V & 48V marine house battery banks)",
               },
               {
                 label: "Backup Battery",
-                value: "Built-in 450 mAh high-temp LiFePO4 (~2h off-grid backup)",
+                value: "Built-in 450 mAh LiFePO4 (logs & alerts on power loss)",
               },
               {
-                label: "Ingress Protection",
-                value: "IP67 submersion-rated, UV-stabilized rugged enclosure",
+                label: "Marine Seal",
+                value: "IP68 salt-spray sealed enclosure + conformal-coated PCB",
               },
               {
                 label: "Dimensions & Weight",
-                value: "104 × 46 × 22 mm  |  98 g",
+                value: "104 × 46 × 22 mm  |  98 g  |  Tinned-copper wiring",
               },
             ],
           },
           {
-            category: "Sensors & I/O",
+            category: "Marine Sensors & I/O",
             items: [
               {
-                label: "Motion Sensor",
-                value: "6-axis IMU (3D accelerometer + gyroscope, rollover/crash)",
+                label: "Motion & Heel Sensor",
+                value: "6-axis IMU (wave roll/pitch, impact & anchor-drag assist)",
               },
               {
-                label: "Inputs",
-                value: "2× configurable digital inputs (ACC ignition / SOS / door)",
+                label: "Digital Inputs (3×)",
+                value: "High-water bilge float switch, shore-power sense & engine ignition",
               },
               {
-                label: "Outputs",
-                value: "Remote fuel/power cut-off relay output + buzzer output",
+                label: "Battery Monitor",
+                value: "Precision house-bank voltage sensing (0.05V resolution)",
               },
               {
-                label: "Service Port",
-                value: "Waterproof USB Type-C & FOTA over LTE or Starlink",
+                label: "Service & Updates",
+                value: "Waterproof USB Type-C & OTA firmware updates over Starlink",
               },
             ],
           },
@@ -801,24 +879,24 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       title: "Frequently asked questions",
       items: [
         {
-          q: "How does Kestrel S1 connect to Starlink?",
-          a: "Kestrel S1 supports Starlink in two ways: (1) built-in Starlink Direct-to-Cell (LEO satellite) with our Satellite SIM plan for automatic failover whenever cellular towers disappear, and (2) local Wi-Fi bridging directly to your vehicle's Starlink Mini or Standard Dish with zero monthly subscription fees.",
+          q: "How does Kestrel S1 Marine work with Starlink on my boat?",
+          a: "Kestrel S1 Marine is a pure Wi-Fi + dual-band GPS marine tracker — no cellular SIM card required. Pair it once to your Starlink Mini, Roam, or Maritime Wi-Fi (plus your home marina Wi-Fi as a second SSID) and it automatically streams live offshore position, speed, house battery voltage, anchor-drag, and bilge alerts whenever Starlink is on.",
+        },
+        {
+          q: "What happens if I turn Starlink off overnight at anchor or on passage?",
+          a: "Kestrel S1 Marine keeps logging your exact GPS track and sensor events into its 32 MB onboard Flash memory while drawing milliwatts. The second you power Starlink back on (or pull into marina Wi-Fi), the full passage uploads automatically with zero gaps.",
         },
         {
           q: "Do I have to pay a monthly subscription to use Kestrel trackers?",
-          a: "No. Both Kestrel V1 and Kestrel S1 ship carrier-unlocked. Pair them with our no-contract Kestrel SIM + App plans (first 30 days free), or use your own Nano SIM, Starlink Dish Wi-Fi (S1), and open servers like Traccar, Plaspy, or GPS-Server.",
+          a: "No. Kestrel S1 Marine has $0/mo connectivity over your Starlink and supports open servers like Traccar, Signal K, MQTT, and Home Assistant out of the box (or add Kestrel Marine Cloud for $7/mo). Kestrel V1 ships carrier-unlocked for your own Nano SIM or our no-contract SIM + App plans.",
         },
         {
-          q: "What vehicles work with the 9V – 90V wide voltage input?",
-          a: "Virtually anything with a battery: 12V passenger cars, 4×4s, motorcycles, and boats; 24V commercial trucks and buses; and 36V–72V e-bikes, golf carts, forklifts, and heavy machinery — no external step-down converter required.",
+          q: "What vehicles and boats work with the 9V – 90V wide voltage input?",
+          a: "Virtually anything with a battery: 12V cars, motorcycles, and small boats; 24V commercial trucks and yachts; and 48V–72V marine lithium house banks, electric tenders, e-bikes, and industrial machinery — no external step-down converter required.",
         },
         {
-          q: "How does remote immobilization work safely?",
+          q: "How does remote immobilization work safely on Kestrel V1?",
           a: "When wired with our Immobilizer Pro Relay, sending a cut-off command from the Kestrel app waits until the vehicle slows below a safe speed threshold before disabling the fuel pump or starter circuit, preventing theft without risking highway safety.",
-        },
-        {
-          q: "What happens if a thief disconnects the vehicle battery or drives underground?",
-          a: "If main power is cut, Kestrel immediately triggers a Power-Cut Tamper Alert and switches to its internal backup battery (~30 min on V1, ~2 hours on S1). In tunnels or underground garages, the onboard Flash memory logs every waypoint and uploads automatically once signal returns.",
         },
       ],
     },
@@ -829,7 +907,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       closeAria: "Close cart",
       emptyTitle: "Your cart is empty",
       emptySubtitle:
-        "Configure your Kestrel V1 or S1 kit and optional plan to get started.",
+        "Configure your Kestrel V1 or S1 Marine kit to get started.",
       emptyCta: "Configure Kestrel",
       perUnitMonth: (price) => `+$${price}/mo per unit (30 days free)`,
       removeAria: "Remove item",
@@ -840,7 +918,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       emailLabel: "Email for Order & App Activation",
       emailPlaceholder: "alex@example.com",
       addressLabel: "Shipping Address",
-      addressPlaceholder: "1200 Fleet Way, Suite 4B, Austin, TX 78701",
+      addressPlaceholder: "1200 Harbor Way, Slip 14, San Diego, CA 92101",
       previewTitle: "Storefront Preview Checkout",
       previewNote:
         "No card is charged here. Ready to plug into Stripe Checkout when you go live.",
@@ -854,7 +932,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       back: "Back",
       placeOrder: (total) => `Place Order — $${total}`,
       thankYou: (name) => `Thank you, ${name}!`,
-      defaultCustomer: "Driver",
+      defaultCustomer: "Captain",
       confirmedSubtitle:
         "Your Kestrel order has been reserved and a confirmation receipt was prepared for",
       orderIdLabel: "Order ID",
@@ -866,7 +944,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     footer: {
       tagline:
-        "Precision 4G LTE & Starlink Satellite Vehicle Telemetry. Built for personal vehicles & commercial fleets.",
+        "Precision 4G LTE Vehicle & Starlink Wi-Fi Marine Telemetry. Built for roads and open water.",
       orderNow: "Order Now",
     },
   },
@@ -875,7 +953,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     nav: {
       models: "Modèles",
       capabilities: "Fonctionnalités",
-      solutions: "Particuliers & Flottes",
+      solutions: "Route & Mer",
       specs: "Fiche technique",
       faq: "FAQ",
       configureCta: "Configurer",
@@ -883,117 +961,118 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       openCartAria: "Ouvrir le panier",
     },
     hero: {
-      badge: "Kestrel V1 (4G LTE) & Nouveau Kestrel S1 (Satellite Starlink)",
-      titleStart: "Localisez chaque véhicule.",
-      titleMuted: "Même hors réseau cellulaire.",
+      badge: "Kestrel V1 (4G LTE Véhicules) & Nouveau Kestrel S1 Marine (Wi-Fi Starlink Bateaux)",
+      titleStart: "Suivez chaque véhicule et bateau.",
+      titleMuted: "Sur route et au large.",
       subtitle:
-        "Télémétrie GPS 4G LTE et satellite Starlink de qualité industrielle pour l'antivol personnel, l'overland et les flottes professionnelles — avec forfaits sans engagement en option.",
+        "Télémétrie 4G LTE industrielle pour voitures et flottes, plus notre nouveau traceur marin Wi-Fi + GPS qui se connecte directement au Starlink de votre bateau — sans aucune carte SIM.",
       primaryCta: "Comparer les modèles",
       secondaryCta: "Configurer & Commander",
       imageAlt: "Traceur GPS véhicule 4G LTE compact noir mat Kestrel V1",
       stats: [
-        { label: "Connectivité", value: "4G LTE & Starlink LEO" },
+        { label: "Terre & Mer", value: "4G LTE & Wi-Fi Starlink" },
         { label: "Plage de tension", value: "DC 9V – 90V" },
-        { label: "Étanchéité", value: "IP66 / IP67 Étanche" },
+        { label: "Étanchéité", value: "IP66 / IP68 Marin" },
         { label: "À partir de", value: "79 $ USD" },
       ],
     },
     lineup: {
       eyebrow: "Gamme Matérielle",
-      title: "Choisissez le traceur adapté à votre terrain",
+      title: "Deux traceurs dédiés à la route et à la mer",
       subtitle:
-        "Chaque boîtier Kestrel partage notre architecture large tension 9–90V, la coupure moteur à distance et un protocole ouvert. Passez au Kestrel S1 lorsque vos trajets sortent des zones cellulaires.",
+        "Choisissez Kestrel V1 pour l'antivol cellulaire 24/7 et les flottes routières, ou Kestrel S1 Marine pour les bateaux équipés de Starlink Mini, Roam ou Maritime — sans aucun forfait SIM.",
       cards: [
         {
           id: "v1",
-          badge: "Référence 4G LTE",
+          badge: "4G LTE • Véhicules",
           name: "Kestrel V1",
           tagline:
-            "Traceur 4G LTE IP66 ultra-compact pour voitures, motos, vélos électriques et flottes urbaines ou routières.",
+            "Traceur 4G LTE IP66 ultra-compact pour voitures, motos, vélos électriques et flottes routières.",
           priceFrom: "Dès 79 $",
           imageAlt: "Traceur GPS véhicule 4G LTE Kestrel V1",
           highlights: [
             "4G LTE Cat 1 + bascule automatique 2G/3G",
             "Étanche IP66 • 90 × 33,8 × 16,6 mm (54 g)",
             "Multi-GNSS (GPS, BDS, GLONASS, QZSS) + Flash 16 Mo",
-            "Entrée DC 9V–90V + batterie de secours 120 mAh",
+            "Coupure moteur à distance + batterie de secours 120 mAh",
           ],
           cta: "Configurer Kestrel V1",
         },
         {
           id: "s1",
-          badge: "NOUVEAU • Satellite Starlink",
-          name: "Kestrel S1",
+          badge: "NOUVEAU • Wi-Fi Starlink Bateaux",
+          name: "Kestrel S1 Marine",
           tagline:
-            "Traceur bimode Starlink Direct-to-Cell, pont Starlink Mini/Dish & 4G LTE pour l'off-grid, l'expédition et les flottes isolées.",
-          priceFrom: "Dès 199 $",
-          imageAlt: "Traceur GPS satellite Starlink et 4G LTE Kestrel S1",
+            "Traceur marin Wi-Fi + GPS double bande conçu pour Starlink Mini, Roam & Maritime. Zéro carte SIM, zéro frais d'itinérance au large.",
+          priceFrom: "Dès 129 $",
+          imageAlt: "Traceur GPS bateau Wi-Fi Starlink Kestrel S1 Marine",
           highlights: [
-            "Starlink Direct-to-Cell LEO + pont Wi-Fi Starlink Dish + 4G LTE",
-            "Robuste IP67 submersible • 104 × 46 × 22 mm (98 g)",
-            "GNSS double bande L1+L5 + IMU 6 axes + Flash 32 Mo",
-            "Entrée DC 9V–90V + batterie LiFePO4 450 mAh (~2 h)",
+            "Liaison Wi-Fi directe sur Starlink Mini/Dish & Wi-Fi port (0 $ SIM)",
+            "IP68 étanche aux embruns + PCB tropicalisé (version mondiale unique)",
+            "Alarme mouillage, parc batteries (9–90V) & capteur de cale",
+            "Mémoire traversée 32 Mo + batterie secours LiFePO4 450 mAh",
           ],
-          cta: "Configurer Kestrel S1",
+          cta: "Configurer Kestrel S1 Marine",
         },
       ],
     },
     features: {
       eyebrow: "Ingénierie matérielle",
-      title: "Conçu comme un équipement automobile, pas un gadget jetable.",
+      title: "Conçu pour les compartiments moteur et l'eau salée.",
       subtitle:
-        "Que vous choisissiez Kestrel V1 en 4G LTE ou Kestrel S1 avec bascule satellite Starlink, chaque boîtier résiste aux environnements les plus exigeants.",
+        "Chaque appareil Kestrel réunit protection large tension, GNSS multi-constellations, mémoire Flash hors ligne et protocole ouvert.",
       pillars: [
         {
-          title: "4G LTE + Bascule Satellite Starlink",
-          desc: "Kestrel V1 offre la 4G LTE avec secours 2G/3G ; Kestrel S1 ajoute Starlink Direct-to-Cell et le pont Wi-Fi Starlink Mini/Dish sans aucune zone blanche.",
+          title: "4G LTE sur route, Wi-Fi Starlink en mer",
+          desc: "Kestrel V1 garde vos voitures et camions connectés en 4G LTE ; Kestrel S1 Marine utilise le Wi-Fi Starlink de votre bateau au large sans aucune carte SIM.",
         },
         {
           title: "GNSS Multi-Constellations",
-          desc: "Réception simultanée GPS, BeiDou, GLONASS, Galileo et QZSS pour un démarrage rapide et une précision optimale.",
+          desc: "Réception simultanée GPS, Galileo, BeiDou, GLONASS et QZSS pour une précision rapide en ville comme en haute mer.",
         },
         {
           title: "Tension large 9V – 90V",
-          desc: "Branchement direct sur voitures et motos 12V, camions 24V, ou vélos électriques et engins industriels 48V–72V.",
+          desc: "Branchement direct sur voitures 12V, camions 24V, parcs batteries marins 48V ou engins 72V sans convertisseur externe.",
         },
         {
-          title: "Boîtiers étanches IP66 / IP67",
-          desc: "Conçus pour résister aux projections d'eau, à la poussière, aux gués, au lavage haute pression et aux températures extrêmes.",
+          title: "IP66 Automobile / IP68 Marin",
+          desc: "Boîtiers scellés conçus pour le lavage haute pression, les embruns salés, l'humidité de cale et les températures extrêmes.",
         },
         {
           title: "Mémoire Flash + Batterie de secours",
-          desc: "Jusqu'à 32 Mo de mémoire hors ligne en tunnel et alerte sabotage instantanée sur batterie interne si l'alimentation est coupée.",
+          desc: "Jusqu'à 32 Mo de mémoire pour enregistrer les trajets en tunnel ou quand Starlink est éteint, avec synchronisation automatique.",
         },
         {
-          title: "Protocole ouvert & Mises à jour FOTA",
-          desc: "Utilisez Kestrel Cloud ou connectez directement Traccar, Plaspy ou votre propre serveur — avec mises à jour à distance.",
+          title: "Protocole ouvert & Zéro blocage",
+          desc: "Utilisez Kestrel Cloud ou transmettez vers Traccar, Signal K, Home Assistant, Plaspy ou votre propre serveur MQTT/TCP.",
         },
       ],
     },
     solutions: {
-      eyebrow: "Une seule plateforme matérielle",
-      title: "Pensé pour la sécurité personnelle et les flottes commerciales",
+      eyebrow: "Télémétrie Terre & Mer",
+      title: "Pensé pour les particuliers, les flottes et les bateaux",
       personalTab: "Antivol personnel",
       fleetTab: "Flottes commerciales",
+      marineTab: "Bateaux & Marine",
       personal: {
-        heading: "Protection invisible pour voitures, motos, VAE et véhicules d'expédition.",
-        desc: "Dissimulez Kestrel V1 sous un tableau de bord ou un carénage, ou équipez vos 4×4 et bateaux avec Kestrel S1 pour un suivi Starlink continu hors couverture mobile.",
+        heading: "Protection 4G LTE invisible pour voitures, motos et vélos électriques.",
+        desc: "Avec seulement 90 × 33,8 × 16,6 mm et 54 grammes, Kestrel V1 disparaît dans un carénage moto, sous un tableau de bord ou dans un cadre de VAE (9V–90V).",
         cards: [
           {
             title: "Alertes remorquage & choc",
-            desc: "Les capteurs multi-axes détectent immédiatement vibrations, inclinaison ou mouvement suspect.",
+            desc: "L'accéléromètre 3D détecte immédiatement vibrations, inclinaison ou mouvement non autorisé.",
           },
           {
             title: "Coupure moteur à distance",
-            desc: "Coupez le carburant ou le démarreur en toute sécurité depuis votre smartphone en 4G LTE ou via Starlink.",
+            desc: "Coupez le carburant ou le démarreur en toute sécurité depuis votre smartphone en cas de vol.",
           },
           {
             title: "Alerte coupure batterie",
-            desc: "La batterie de secours interne déclenche une alerte immédiate si les câbles sont sectionnés.",
+            desc: "La batterie de secours interne de 120 mAh déclenche une alerte immédiate si les fils sont sectionnés.",
           },
           {
-            title: "Prêt pour Starlink hors réseau",
-            desc: "Kestrel S1 reste joignable en montagne, dans le désert ou en mer sans aucune antenne relais.",
+            title: "Précision Multi-GNSS",
+            desc: "GPS + BeiDou + GLONASS + QZSS offre un verrouillage rapide même en centre-ville dense.",
           },
         ],
         vehicleName: "Porsche Macan S 2024",
@@ -1015,8 +1094,8 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         ],
       },
       fleet: {
-        heading: "Standardisez tout votre parc, de l'utilitaire urbain à l'engin isolé.",
-        desc: "Combinez Kestrel V1 pour les tournées urbaines et Kestrel S1 pour les mines, la foresterie, le maritime et le transport longue distance — le tout dans une seule interface ou votre serveur Traccar/ERP.",
+        heading: "Standardisez tous vos actifs routiers, du fourgon 12V à l'engin 72V.",
+        desc: "Simplifiez votre parc matériel. Kestrel V1 accepte le 9–90V DC nativement, mémorise les trajets hors ligne dans 16 Mo de flash et transmet vers Kestrel Fleet Pro ou Traccar.",
         cards: [
           {
             title: "Éco-conduite & comportement",
@@ -1027,38 +1106,83 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
             desc: "Suivi précis des temps d'utilisation pour planifier la maintenance et contrôler la consommation.",
           },
           {
-            title: "Secours Satellite Starlink",
-            desc: "Déployez Kestrel S1 sur les sites isolés pour maintenir la télémétrie en direct lorsque la 4G disparaît.",
+            title: "Double serveur & FOTA",
+            desc: "Envoi simultané vers deux serveurs et mises à jour firmware à distance sans intervention physique.",
           },
           {
             title: "Géorepérage automatisé",
             desc: "Horodatage instantané des entrées/sorties de dépôt et alertes d'utilisation hors horaires.",
           },
         ],
-        vehicleName: "Unité #042 — Support Overland",
-        telemetrySubtitle: "KESTREL S1 • LIAISON STARLINK LEO • 18 SATELLITES",
-        accSubtitle: "58 km/h • Piste Isolée",
+        vehicleName: "Véhicule #042 — Sprinter 2500",
+        telemetrySubtitle: "KESTREL V1 • 4G LTE (-68 dBm) • 14 SATELLITES",
+        accSubtitle: "58 km/h • Route 9",
         feed: [
           {
             time: "À l'instant",
-            event: "Starlink Direct-to-Cell actif — 0 % de perte de paquets",
+            event: "Score conducteur : 97/100 — Aucun freinage brusque",
           },
           {
             time: "Il y a 18 min",
-            event: "Entrée zone — Dépôt Minier Nord Portail 2",
+            event: "Entrée zone — Hub Logistique Ouest Quai 4",
           },
           {
             time: "Il y a 1 h",
-            event: "Score conducteur : 97/100 — Aucun freinage brusque",
+            event: "Mémoire 16 Mo synchronisée (0 paquet perdu)",
+          },
+        ],
+      },
+      marine: {
+        heading: "Suivi bateau au large via votre Starlink — zéro carte SIM.",
+        desc: "La 4G disparaît à 10 milles des côtes. Kestrel S1 Marine se connecte directement au Wi-Fi Starlink Mini, Roam ou Maritime de votre bateau pour suivre SOG/COG, mouillage, batteries de service et eau de cale partout dans le monde.",
+        cards: [
+          {
+            title: "Alarme de mouillage",
+            desc: "Définissez votre rayon d'évitage au mouillage et recevez une alerte instantanée si l'ancre chasse.",
+          },
+          {
+            title: "Alertes cale & courant de quai",
+            desc: "Entrées marines dédiées pour flotteur de pompe de cale et coupure de prise de quai.",
+          },
+          {
+            title: "Parc batteries 12V / 24V / 48V",
+            desc: "Mesure continue de la tension de service pour prévenir toute décharge profonde.",
+          },
+          {
+            title: "Journal de traversée 32 Mo",
+            desc: "Coupez Starlink la nuit pour économiser vos batteries : S1 enregistre chaque mille et synchronise dès le retour du Wi-Fi.",
+          },
+        ],
+        vehicleName: "Voilier Albatross — Lagoon 42",
+        telemetrySubtitle: "KESTREL S1 MARINE • WI-FI STARLINK MINI (-52 dBm) • 18 SAT",
+        accSubtitle: "Sèche • Flotteur OK",
+        feed: [
+          {
+            time: "À l'instant",
+            event: "Wi-Fi Starlink actif — 43.296°N, 5.369°E • SOG 0,2 nd",
+          },
+          {
+            time: "Il y a 14 min",
+            event: "Veille mouillage armée — Rayon 35 m (dérive 0 m)",
+          },
+          {
+            time: "Il y a 3 h",
+            event: "Traversée synchronisée via Starlink (42,6 NM, 0 perte)",
           },
         ],
       },
       hud: {
         armed: "ARMÉ",
         immobilized: "IMMOBILISÉ",
+        anchorWatch: "MOUILLAGE OK",
+        anchorAlarm: "ALERTE DÉRIVE",
         voltageLabel: "Tension d'entrée",
         voltageSub: "9–90V Nominal",
+        houseBankLabel: "Parc batteries",
+        houseBankSub: "24V LiFePO4 OK",
         ignitionLabel: "Contact ACC",
+        bilgeLabel: "Capteur cale",
+        bilgeDry: "SÈCHE",
         locked: "VERROUILLÉ",
         on: "ACTIF",
         off: "COUPÉ",
@@ -1069,51 +1193,59 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         relaySubtitle: "Testez la commande de coupure carburant / alimentation",
         restorePower: "Rétablir le courant",
         cutPower: "Couper carburant / courant",
+        anchorTitle: "Veille de mouillage interactive",
+        anchorSubtitle: "Simulez une alerte d'ancre qui chasse via Starlink",
+        clearAnchor: "Réinitialiser le mouillage",
+        testAnchor: "Simuler une dérive",
       },
     },
     inBox: {
       eyebrow: "Prêt à installer",
       title: "Tout le nécessaire dans un kit compact",
       subtitle:
-        "Dissimulez Kestrel V1 ou S1 en 15 minutes grâce au faisceau 4 fils codé par couleur. Passez au Kit Antidémarrage Pro pour inclure le relais coupe-circuit 12V/24V.",
+        "Installez Kestrel V1 en 15 minutes avec son faisceau 4 fils, ou branchez Kestrel S1 Marine sur votre tableau 12V/24V/48V et connectez-le au Wi-Fi Starlink en 30 secondes.",
       imageAlt:
         "Kit matériel Kestrel vu de dessus avec traceur, faisceau de câblage, relais coupe-circuit et carte Nano SIM",
       items: [
-        "Traceur Kestrel V1 (IP66) ou Kestrel S1 Starlink (IP67) testé en usine",
-        "Faisceau tressé 4 fils : Alimentation (9–90V), Masse, Contact ACC & Relais",
-        "Antenne externe vue ciel profil bas (incluse avec Kestrel S1)",
-        "Relais coupe-circuit carburant/alimentation 12V/24V et support (en option)",
-        "Carte Nano SIM multi-opérateurs / compatible Starlink préinstallée (optionnel)",
+        "Traceur Kestrel V1 (4G LTE IP66) ou Kestrel S1 Marine (Wi-Fi Starlink IP68)",
+        "Faisceau Alimentation (9–90V), Masse & Capteurs (cuivre étamé marin sur S1)",
+        "Relais coupe-circuit en option (V1) ou capteur de cale & antenne pont GNSS (S1)",
+        "Adhésifs 3M VHB / Support inox marin 316",
+        "Guide protocole ouvert (Kestrel Cloud, Traccar & Signal K)",
       ],
       warranty: "Garantie matériel 2 ans",
-      unlocked: "Matériel débloqué tous opérateurs",
+      unlocked: "Protocole ouvert • Sans blocage",
     },
     configurator: {
       eyebrow: "Configurer & Commander",
       title: "Composez votre pack Kestrel",
       subtitle:
-        "Choisissez Kestrel V1 (4G LTE) ou Kestrel S1 (Satellite Starlink + 4G LTE). Mélangez librement dans votre panier — les remises flottes s'appliquent au nombre total d'unités.",
+        "Choisissez Kestrel V1 (4G LTE pour véhicules) ou Kestrel S1 Marine (Wi-Fi + GPS pour bateaux avec Starlink). Mélangez dans votre panier — les remises flottes s'appliquent au total.",
       modelStepTitle: "0. Choisir le modèle de traceur",
-      modelStepNote: "V1 Cellulaire ou S1 Starlink",
+      modelStepNote: "V1 Route (4G LTE) ou S1 Marine (Wi-Fi Starlink)",
       modelTabs: {
         v1: {
           name: "Kestrel V1",
-          badge: "4G LTE",
-          tagline: "Traceur IP66 ultra-compact pour véhicules du quotidien & flottes",
+          badge: "4G LTE • Route",
+          tagline: "Traceur IP66 ultra-compact pour voitures, motos & flottes",
           priceLabel: "Dès 79 $",
         },
         s1: {
-          name: "Kestrel S1",
-          badge: "Starlink + 4G",
-          tagline: "Satellite Starlink LEO hors réseau + pont Dish + IP67 renforcé",
-          priceLabel: "Dès 199 $",
+          name: "Kestrel S1 Marine",
+          badge: "Wi-Fi Starlink • Bateaux",
+          tagline: "Traceur marin Wi-Fi + GPS pour bateaux Starlink — sans SIM",
+          priceLabel: "Dès 129 $",
         },
       },
       step1Title: "1. Choisir le kit matériel",
       oneTime: "Achat unique",
       step2Title: "2. Zone cellulaire",
-      fallbackNote: "4G LTE + secours",
-      step3Title: "3. Connectivité & Application (Optionnel)",
+      fallbackNote: "4G LTE + secours 2G/3G",
+      globalMarineTitle: "2. Connectivité Marine Mondiale (Sans carte SIM)",
+      globalMarineNote:
+        "Modèle mondial unique. Se connecte directement au Wi-Fi Starlink Mini / Roam / Maritime ou au Wi-Fi du port (2,4 GHz) avec configuration Bluetooth — aucune bande LTE ni carte SIM requise.",
+      globalMarineSummary: "Wi-Fi / Starlink Mondial (Sans SIM)",
+      step3Title: "3. Cloud & Alertes (Optionnel)",
       noContracts: "Sans engagement",
       step4Title: "4. Quantité & Remises flottes",
       fleetDiscountActive: (pct) => `Remise flotte -${pct}% appliquée`,
@@ -1126,13 +1258,13 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       dueToday: "à régler aujourd'hui",
       modelLabel: "Modèle de traceur",
       hardwareKitLabel: "Kit matériel",
-      cellularVariantLabel: "Version cellulaire",
-      connectivityPlanLabel: "Forfait connectivité",
+      cellularVariantLabel: "Connectivité",
+      connectivityPlanLabel: "Forfait Cloud / App",
       fleetSavingsLabel: (pct) => `Remise volume flotte (-${pct}%)`,
       estimatedShipping: "Livraison estimée",
       freeExpress: "Express Offerte",
       standardShipping: "9 $ Standard",
-      optionalPlanTitle: "Forfait connectivité optionnel",
+      optionalPlanTitle: "Forfait Cloud optionnel",
       after30Days: (monthly) => `${monthly} $/mois après 30 jours`,
       optionalPlanNote:
         "30 premiers jours offerts. Activation uniquement lors de l'installation — pause ou résiliation à tout moment.",
@@ -1168,26 +1300,26 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         },
         s1: {
           essential: {
-            name: "Kit Essentiel Overland",
+            name: "Kit Essentiel Marin",
             tagline:
-              "Traceur Starlink + 4G LTE avec antenne externe vue ciel haute sensibilité",
+              "Traceur bateau Wi-Fi Starlink + GPS IP68 avec faisceau marin étamé",
             includes: [
-              "Traceur Starlink + 4G LTE Kestrel S1 (IP67)",
-              "Antenne externe SMA Satellite/GNSS vue ciel",
-              "Faisceau 4 fils Alimentation (9–90V) & Contact ACC",
-              "Guide de pont Wi-Fi Starlink Mini / Dish",
+              "Traceur Wi-Fi + GNSS double bande Kestrel S1 Marine (IP68)",
+              "Faisceau cuivre étamé 12V/24V/48V & capteurs",
+              "Support inox marin 316 & adhésifs",
+              "Guide rapide Wi-Fi Starlink Mini / Dish",
             ],
           },
           immobilizer: {
-            name: "Kit Antidémarrage Satellite Pro",
+            name: "Kit Hauturier Pro",
             tagline:
-              "Ajoute le relais coupe-circuit renforcé & kit d'épissure étanche IP67",
+              "Ajoute le capteur flotteur de cale & l'antenne GNSS de pont IP68",
             badge: "Le plus choisi",
             includes: [
-              "Tout le contenu du Kit Essentiel Overland",
-              "Relais coupe-circuit renforcé 12V/24V & support étanche",
-              "Kit d'épissures thermorétractables IP67",
-              "Support prioritaire flottes & expéditions",
+              "Tout le contenu du Kit Essentiel Marin",
+              "Antenne GNSS externe de pont IP68 (câble marin 3 m)",
+              "Capteur flotteur niveau d'eau de cale",
+              "Manchons thermorétractables étanches qualité marine",
             ],
           },
         },
@@ -1239,36 +1371,36 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         },
         s1: {
           byo: {
-            name: "Matériel seul (Votre SIM / Antenne Starlink)",
+            name: "Matériel seul — Serveur ouvert",
             tagline:
-              "Connectez via le Wi-Fi de votre Starlink Mini/Dish ou votre propre Nano SIM.",
+              "Utilise le Wi-Fi Starlink ou du port. Zéro abonnement mensuel.",
             features: [
-              "Zéro frais mensuels — utilise votre antenne Starlink ou SIM",
-              "Protocole ouvert (Traccar, Plaspy, MQTT/TCP)",
-              "Configuration USB-C & Wi-Fi local",
+              "0 $/mois à vie — aucune carte SIM requise",
+              "Protocole ouvert (Traccar, Signal K, MQTT, Home Assistant)",
+              "Configuration Bluetooth & portail Wi-Fi local",
             ],
           },
           personal: {
-            name: "Kestrel Satellite Perso",
+            name: "Kestrel Marine Cloud",
             badge: "30 premiers jours offerts",
             tagline:
-              "SIM itinérante 4G LTE + Starlink Direct-to-Cell & application iOS/Android.",
+              "Carte hauturière, alertes mouillage et cale via votre Starlink.",
             features: [
-              "Bascule automatique cellulaire vers Starlink LEO",
-              "Alertes SOS, remorquage et coupure par satellite hors réseau",
-              "Coupure moteur à distance via LTE ou Starlink",
+              "Suivi SOG/COG au large & lien de traversée partageable",
+              "Alertes mouillage, eau de cale & coupure courant de quai",
+              "Historique tension batteries & alerte tension basse",
               "Sans engagement — résiliable à tout moment",
             ],
           },
           fleet: {
-            name: "Kestrel Satellite Flotte Pro",
+            name: "Kestrel Charter & Flotte",
             tagline:
-              "Supervision flottes isolées, secours satellite & webhooks API.",
+              "Carte multi-navires, zones de navigation & journal de maintenance.",
             features: [
-              "Suivi 5 s LTE + pings Starlink continus hors réseau",
-              "IMU 6 axes : conduite brusque & détection de renversement",
-              "Double serveur & télémétrie REST / webhooks",
-              "Facturation consolidée pour flottes mixtes et isolées",
+              "Carte temps réel pour flottes charter et navires pro",
+              "Alertes zones interdites / récifs",
+              "Suivi heures moteur & API REST / webhooks",
+              "Facturation consolidée et rôles skippers",
             ],
           },
         },
@@ -1279,7 +1411,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       title: "Fiches matérielles",
       tabs: {
         v1: "Kestrel V1 (4G LTE)",
-        s1: "Kestrel S1 (Starlink + 4G)",
+        s1: "Kestrel S1 Marine (Wi-Fi Starlink)",
       },
       byModel: {
         v1: [
@@ -1376,31 +1508,30 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         ],
         s1: [
           {
-            category: "Connectivité Satellite & Cellulaire",
+            category: "Wi-Fi Starlink & Configuration",
             items: [
               {
-                label: "Starlink Direct-to-Cell",
+                label: "Liaison Wi-Fi",
                 value:
-                  "Support natif bande satellite LEO avec bascule automatique",
+                  "Client 2,4 GHz 802.11 b/g/n (Starlink Mini, Roam, Maritime & Port)",
               },
               {
-                label: "Pont Antenne Starlink",
-                value:
-                  "Client Wi-Fi double bande pour Starlink Mini et Standard Dish",
+                label: "Carte SIM",
+                value: "Aucune — 100 % sans SIM, version mondiale unique",
               },
               {
-                label: "Modem cellulaire",
+                label: "Configuration",
                 value:
-                  "4G LTE Cat 1 + secours 2G/3G (Nano SIM débloquée + eSIM)",
+                  "Bluetooth LE via smartphone + portail Wi-Fi local (multi-SSID)",
               },
               {
-                label: "Antennes",
-                value: "Interne + Antenne externe SMA satellite/GNSS vue ciel",
+                label: "Protocoles ouverts",
+                value: "Kestrel Cloud, Traccar (OsmAnd/HTTP), Signal K & MQTT",
               },
             ],
           },
           {
-            category: "Positionnement & Mémoire",
+            category: "GNSS Marin & Mémoire Traversée",
             items: [
               {
                 label: "Constellations GNSS",
@@ -1408,62 +1539,61 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
                   "Double bande L1+L5 GPS, Galileo, BeiDou, GLONASS & QZSS",
               },
               {
-                label: "Modes de suivi",
+                label: "Télémétrie marine",
                 value:
-                  "Temps réel LTE, intervalle satellite adaptatif & géorepérage",
+                  "SOG, COG, cap, rayon de mouillage & journaux de navigation",
               },
               {
                 label: "Mémoire hors ligne",
-                value: "Mémoire Flash 32 Mo (synchro auto via LTE ou Starlink)",
+                value:
+                  "Flash 32 Mo (enregistre des semaines au large Starlink éteint)",
               },
               {
-                label: "Redondance serveur",
-                value:
-                  "Double serveur + MQTT/REST & compatible Traccar / Plaspy",
+                label: "Antenne GNSS",
+                value: "Céramique interne + Port SMA pour antenne de pont IP68",
               },
             ],
           },
           {
-            category: "Alimentation & Protection renforcée",
+            category: "Alimentation & Protection Marine",
             items: [
               {
                 label: "Tension d'utilisation",
-                value: "DC 9V – 90V / 2,0A (4×4, bateaux, camions, expédition)",
+                value: "DC 9V – 90V (parcs batteries marins 12V, 24V & 48V)",
               },
               {
                 label: "Batterie de secours",
-                value:
-                  "LiFePO4 haute température 450 mAh intégrée (~2 h hors réseau)",
+                value: "LiFePO4 450 mAh intégrée (alerte coupure d'alimentation)",
               },
               {
-                label: "Indice de protection",
-                value: "IP67 submersible, boîtier renforcé traité anti-UV",
+                label: "Étanchéité marine",
+                value: "Boîtier IP68 résistant aux embruns + PCB tropicalisé",
               },
               {
                 label: "Dimensions & Poids",
-                value: "104 × 46 × 22 mm  |  98 g",
+                value: "104 × 46 × 22 mm  |  98 g  |  Câblage cuivre étamé",
               },
             ],
           },
           {
-            category: "Capteurs & Entrées/Sorties",
+            category: "Capteurs Marins & E/S",
             items: [
               {
-                label: "Capteur de mouvement",
+                label: "Capteur de gîte & chocs",
+                value: "IMU 6 axes (roulis/tangage, choc & assistance mouillage)",
+              },
+              {
+                label: "Entrées numériques (3×)",
                 value:
-                  "IMU 6 axes (accéléromètre 3D + gyroscope, choc/renversement)",
+                  "Flotteur d'eau de cale, détection courant de quai & contact moteur",
               },
               {
-                label: "Entrées",
-                value: "2× entrées numériques configurables (ACC / SOS / porte)",
+                label: "Moniteur batterie",
+                value: "Mesure de tension parc de service (précision 0,05 V)",
               },
               {
-                label: "Sorties",
-                value: "Sortie relais coupe-circuit à distance + sortie buzzer",
-              },
-              {
-                label: "Port de service",
-                value: "USB Type-C étanche & mises à jour FOTA via LTE/Starlink",
+                label: "Mises à jour",
+                value: "USB Type-C étanche & mises à jour OTA via Starlink",
               },
             ],
           },
@@ -1475,24 +1605,24 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       title: "Foire aux questions",
       items: [
         {
-          q: "Comment le Kestrel S1 se connecte-t-il à Starlink ?",
-          a: "Kestrel S1 utilise Starlink de deux façons : (1) Starlink Direct-to-Cell (satellite LEO) intégré avec notre forfait SIM Satellite pour une bascule automatique dès que la 4G disparaît, et (2) pont Wi-Fi local directement sur votre Starlink Mini ou Standard Dish embarqué, sans aucun frais mensuel.",
+          q: "Comment fonctionne Kestrel S1 Marine avec Starlink sur mon bateau ?",
+          a: "Kestrel S1 Marine est un traceur purement Wi-Fi + GPS double bande — aucune carte SIM requise. Connectez-le une fois au Wi-Fi de votre Starlink Mini, Roam ou Maritime (plus le Wi-Fi de votre port en secours) et il transmet automatiquement position au large, vitesse, tension batteries, alarme mouillage et eau de cale.",
+        },
+        {
+          q: "Que se passe-t-il si j'éteins Starlink la nuit au mouillage ou en traversée ?",
+          a: "Kestrel S1 Marine continue d'enregistrer votre trace GPS exacte et vos capteurs dans ses 32 Mo de mémoire Flash en consommant quelques milliwatts. Dès que Starlink est rallumé (ou au retour au port), toute la traversée est synchronisée sans aucun trou.",
         },
         {
           q: "Dois-je payer un abonnement mensuel pour utiliser les traceurs Kestrel ?",
-          a: "Non. Kestrel V1 et Kestrel S1 sont livrés débloqués. Associez-les à nos forfaits sans engagement (30 jours offerts), ou utilisez votre propre carte Nano SIM, le Wi-Fi de votre antenne Starlink (S1) et des serveurs ouverts comme Traccar, Plaspy ou GPS-Server.",
+          a: "Non. Kestrel S1 Marine fonctionne à 0 $/mois sur votre Starlink avec les serveurs ouverts Traccar, Signal K, MQTT et Home Assistant (ou Kestrel Marine Cloud à 7 $/mois en option). Kestrel V1 est livré débloqué pour votre propre SIM ou nos forfaits sans engagement.",
         },
         {
-          q: "Quels véhicules sont compatibles avec l'entrée 9V – 90V ?",
-          a: "Pratiquement tout véhicule équipé d'une batterie : voitures, 4×4, motos et bateaux 12V ; camions et bus 24V ; vélos électriques, voiturettes, chariots élévateurs et engins de chantier 36V–72V, sans convertisseur externe.",
+          q: "Quels véhicules et bateaux sont compatibles avec l'entrée 9V – 90V ?",
+          a: "Pratiquement tout ce qui possède une batterie : voitures, motos et vedettes 12V ; camions et yachts 24V ; parcs batteries lithium marins 48V, annexes électriques, VAE et engins 72V, sans convertisseur externe.",
         },
         {
-          q: "Comment fonctionne la coupure moteur à distance en toute sécurité ?",
-          a: "Avec notre relais Antidémarrage Pro, la commande envoyée depuis l'application attend que le véhicule ralentisse sous un seuil de vitesse sécuritaire avant de couper la pompe à carburant ou le démarreur, empêchant le vol sans danger sur route.",
-        },
-        {
-          q: "Que se passe-t-il si un voleur débranche la batterie ou entre en souterrain ?",
-          a: "En cas de coupure d'alimentation, Kestrel envoie immédiatement une alerte sabotage sur sa batterie de secours (~30 min sur V1, ~2 h sur S1). En tunnel ou parking souterrain, la mémoire Flash embarquée enregistre chaque position et transfère tout dès le retour du signal.",
+          q: "Comment fonctionne la coupure moteur à distance sur Kestrel V1 ?",
+          a: "Avec notre relais Antidémarrage Pro, la commande envoyée depuis l'application attend que le véhicule ralentisse sous un seuil sécuritaire avant de couper la pompe à carburant ou le démarreur.",
         },
       ],
     },
@@ -1503,7 +1633,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       closeAria: "Fermer le panier",
       emptyTitle: "Votre panier est vide",
       emptySubtitle:
-        "Configurez votre kit Kestrel V1 ou S1 et votre forfait optionnel pour commencer.",
+        "Configurez votre kit Kestrel V1 ou S1 Marine pour commencer.",
       emptyCta: "Configurer Kestrel",
       perUnitMonth: (price) => `+${price} $/mois par unité (30 j offerts)`,
       removeAria: "Retirer l'article",
@@ -1514,7 +1644,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       emailLabel: "E-mail pour le suivi et l'activation",
       emailPlaceholder: "camille@exemple.fr",
       addressLabel: "Adresse de livraison",
-      addressPlaceholder: "24 Rue de la Paix, 75002 Paris, France",
+      addressPlaceholder: "Quai du Port, Ponton 14, 13002 Marseille, France",
       previewTitle: "Aperçu de commande (démo)",
       previewNote:
         "Aucune carte n'est débitée ici. Prêt à être connecté à Stripe Checkout lors de la mise en ligne.",
@@ -1528,7 +1658,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       back: "Retour",
       placeOrder: (total) => `Confirmer — ${total} $`,
       thankYou: (name) => `Merci, ${name} !`,
-      defaultCustomer: "Conducteur",
+      defaultCustomer: "Capitaine",
       confirmedSubtitle:
         "Votre commande Kestrel a bien été enregistrée et un récapitulatif a été préparé pour",
       orderIdLabel: "N° de commande",
@@ -1540,7 +1670,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     footer: {
       tagline:
-        "Télémétrie véhicule 4G LTE & Satellite Starlink de précision. Pour particuliers et flottes commerciales.",
+        "Télémétrie 4G LTE Véhicules & Wi-Fi Starlink Marine. Conçu pour la route et le large.",
       orderNow: "Commander",
     },
   },

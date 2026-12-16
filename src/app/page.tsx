@@ -13,6 +13,7 @@ import {
   Check,
   ShieldCheck,
   Cpu,
+  Anchor,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { CartDrawer } from "@/components/CartDrawer";
@@ -162,7 +163,7 @@ export default function Home() {
                               : "border-emerald-400/30 bg-emerald-500/15 text-emerald-200"
                           }`}
                         >
-                          {isS1 && <Satellite className="h-3.5 w-3.5" />}
+                          {isS1 && <Anchor className="h-3.5 w-3.5" />}
                           {card.badge}
                         </span>
                       </div>

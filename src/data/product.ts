@@ -5,6 +5,7 @@ export interface ProductModel {
   name: string;
   startingPrice: number;
   image: string;
+  requiresCellularRegion: boolean;
   kits: KitOption[];
   plans: PlanOption[];
 }
@@ -36,7 +37,7 @@ export interface RegionOption {
 export const BRAND = {
   name: "Kestrel",
   productName: "Kestrel V1",
-  tagline: "Precision 4G LTE & Satellite Vehicle Telemetry",
+  tagline: "Precision 4G LTE Vehicle & Starlink Marine Telemetry",
   supportEmail: "support@kestrelgps.com",
   warranty: "2-Year Hardware Warranty",
   shippingThreshold: 120,
@@ -73,27 +74,27 @@ export const KIT_OPTIONS: KitOption[] = [
 export const S1_KIT_OPTIONS: KitOption[] = [
   {
     id: "essential",
-    name: "Overland Essential Kit",
-    tagline: "Dual-mode Starlink + 4G LTE tracker with external sky-view antenna",
-    price: 199,
+    name: "Marine Essential Kit",
+    tagline: "Starlink Wi-Fi + GPS boat tracker with tinned marine harness",
+    price: 129,
     includes: [
-      "Kestrel S1 Starlink + 4G LTE Tracker (IP67)",
-      "External Low-Profile Sky-View Satellite/GNSS Antenna",
-      "4-Pin Power (9–90V) & ACC Ignition Harness",
-      "Starlink Mini / Dish Wi-Fi Bridge Setup Guide",
+      "Kestrel S1 Marine Wi-Fi + Dual-Band GNSS Tracker (IP68)",
+      "Tinned-Copper 12V/24V/48V Power & Sensor Harness",
+      "316 Stainless Mounting Bracket & Pads",
+      "Starlink Mini / Dish Wi-Fi Quick-Setup Guide",
     ],
   },
   {
     id: "immobilizer",
-    name: "Satellite Immobilizer Pro Kit",
-    tagline: "Adds remote cut-off relay & waterproof overland splice kit",
-    price: 229,
+    name: "Offshore Pro Kit",
+    tagline: "Adds high-water bilge float sensor & external IP68 deck GNSS antenna",
+    price: 159,
     badge: "Most Popular",
     includes: [
-      "Everything in Overland Essential Kit",
-      "12V/24V Heavy-Duty Cut-Off Relay & Sealed Socket",
-      "IP67 Heat-Shrink Waterproof Splice Kit",
-      "Priority Fleet & Expedition Support",
+      "Everything in Marine Essential Kit",
+      "External IP68 Deck-Mount GNSS Antenna (3m Marine Cable)",
+      "High-Water Bilge Float Switch Sensor",
+      "Marine Adhesive Heat-Shrink Butt Connectors",
     ],
   },
 ];
@@ -140,38 +141,38 @@ export const PLAN_OPTIONS: PlanOption[] = [
 export const S1_PLAN_OPTIONS: PlanOption[] = [
   {
     id: "byo",
-    name: "Hardware Only (BYO SIM / Starlink Wi-Fi)",
+    name: "Hardware Only — Open Server",
     monthlyPrice: 0,
-    tagline: "Connect via your own Starlink Mini/Dish Wi-Fi or unlocked Nano SIM.",
+    tagline: "Uses your boat's Starlink or marina Wi-Fi. Zero monthly fees.",
     features: [
-      "Zero monthly fees — uses your Starlink dish or SIM",
-      "Open protocol (Traccar, Plaspy, custom MQTT/TCP)",
-      "USB-C & local Wi-Fi configuration",
+      "$0/mo forever — no SIM card required",
+      "Open protocol (Traccar, Signal K, MQTT, Home Assistant)",
+      "BLE & local Wi-Fi portal setup",
     ],
   },
   {
     id: "personal",
-    name: "Kestrel Satellite Personal",
-    monthlyPrice: 24,
+    name: "Kestrel Marine Cloud",
+    monthlyPrice: 7,
     badge: "First 30 Days Free",
-    tagline: "4G LTE + Starlink Direct-to-Cell roaming SIM & iOS/Android app.",
+    tagline: "Offshore voyage map, anchor-drag & bilge alerts over your Starlink.",
     features: [
-      "Automatic cellular-to-Starlink LEO failover",
-      "Off-grid SOS, tow & power-cut satellite alerts",
-      "Remote engine immobilizer over LTE or Starlink",
+      "Live offshore SOG/COG tracking & shareable voyage link",
+      "Instant anchor-drag, bilge high-water & shore-power alerts",
+      "House battery voltage history & low-voltage warnings",
       "Cancel anytime — no annual contract",
     ],
   },
   {
     id: "fleet",
-    name: "Kestrel Satellite Fleet Pro",
-    monthlyPrice: 35,
-    tagline: "Remote fleet dispatch, satellite ping failover & API webhooks.",
+    name: "Kestrel Charter & Fleet",
+    monthlyPrice: 12,
+    tagline: "Multi-vessel live chart, cruising zones & maintenance logs.",
     features: [
-      "Continuous 5s LTE + off-grid Starlink satellite pings",
-      "6-axis IMU harsh driving & rollover detection",
-      "Dual-server redundancy & REST/webhook telemetry",
-      "Consolidated billing for remote & mixed fleets",
+      "Live fleet chart for charter boats & workboats",
+      "Restricted reef/boundary geofence alerts",
+      "Engine-hour tracking & REST/webhook API",
+      "Consolidated vessel billing & captain roles",
     ],
   },
 ];
@@ -182,14 +183,16 @@ export const PRODUCT_MODELS: Record<ModelId, ProductModel> = {
     name: "Kestrel V1",
     startingPrice: 79,
     image: "/images/kestrel-v1-hero.jpg",
+    requiresCellularRegion: true,
     kits: KIT_OPTIONS,
     plans: PLAN_OPTIONS,
   },
   s1: {
     id: "s1",
-    name: "Kestrel S1",
-    startingPrice: 199,
+    name: "Kestrel S1 Marine",
+    startingPrice: 129,
     image: "/images/kestrel-s1-hero.jpg",
+    requiresCellularRegion: false,
     kits: S1_KIT_OPTIONS,
     plans: S1_PLAN_OPTIONS,
   },
